@@ -1,26 +1,29 @@
-# ASTRA
+# ASTRA React
 
-واجهة عربية تعليمية لاستكشاف المجموعة الشمسية. هذه النسخة تركز على صفحة البداية وأول كوكبين: عطارد والزهرة.
+واجهة عربية تعليمية لاستكشاف المجموعة الشمسية، مبنية بـ React وVite.
 
 ## التشغيل
 
 ```bash
+npm install
 npm run dev
 ```
 
-ثم افتح `http://localhost:3000`.
+ثم افتح الرابط الذي يظهره Vite.
 
-## الفحص
+## الفحص والبناء
 
 ```bash
 npm run check
+npm run build
 ```
 
-## الملفات
+## بنية React
 
-- `public/index.html`: صفحة البداية والبطاقات التعريفية.
-- `public/planet.html`: تفاصيل عطارد والزهرة والتنقل بينهما.
-- `public/styles.css`: التصميم المتجاوب والهوية البصرية.
-- `public/app.js`: تفاعلات الصفحة الرئيسية.
-- `public/planet-details.js`: اختيار الكوكب من الرابط.
-- `server.js`: خادم معاينة محلي.
+- `src/App.jsx`: يدير `useState` للكوكب المحدد وعدد الاختيارات.
+- `src/components/Header.jsx`: مكوّن Header يستقبل `activeSection` عبر props.
+- `src/components/PlanetCard.jsx`: بطاقة كوكب تستقبل البيانات وcallback الاختيار.
+- `src/components/PlanetDetails.jsx`: عرض شرطي للتفاصيل باستخدام conditional rendering.
+- `src/components/Footer.jsx`: مكوّن Footer باستخدام props.
+- `src/data/planets.js`: بيانات عطارد والزهرة.
+- `src/index.css`: تصميم Astra المتجاوب.
