@@ -278,4 +278,3 @@ function JupiterPage({ onGoMars }) {
   );
 }
 export default JupiterPage;
-
