@@ -1,17 +1,19 @@
 function Header({ activeSection = 'home' }) {
+  const linkClasses =
+    'text-muted py-1 border-b-2 border-transparent hover:text-ink aria-[current=page]:text-ink aria-[current=page]:border-gold';
+
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <a className="brand" href="#home" aria-label="أسترا - الصفحة الرئيسية">
-          <img src="/astra-logo.png" alt="أسترا" />
-          <span>ASTRA</span>
+    <header className="border-b border-line bg-bg">
+      <div className="w-[min(100%-40px,1040px)] mx-auto flex items-center justify-between min-h-[78px]">
+        <a className="block" href="/" aria-label="أسترا">
+          <img src="/astra-logo.png" alt="أسترا" className="block h-[46px] w-auto max-sm:h-[38px]" />
         </a>
-        <nav className="main-nav" aria-label="التنقل الرئيسي">
-          <a className={activeSection === 'home' ? 'active' : ''} href="#home">البداية</a>
-          <a className={activeSection === 'planets' ? 'active' : ''} href="#planets">الكواكب</a>
-          <a className={activeSection === 'about' ? 'active' : ''} href="#about">عن الرحلة</a>
+        <nav aria-label="التنقل الرئيسي" className="flex gap-7 max-sm:gap-3.5 max-sm:text-[15px]">
+          <a className={linkClasses} aria-current={activeSection === 'home' ? 'page' : undefined} href="/">الرئيسية</a>
+          <a className={linkClasses} aria-current={activeSection === 'planets' ? 'page' : undefined} href="/#planets">الكواكب</a>
+          <a className={linkClasses} href="/#compare">المقارنة</a>
+          <a className={linkClasses} href="/#about">عن الموقع</a>
         </nav>
-        <a className="nav-cta" href="#planets">ابدأ الاستكشاف <span aria-hidden="true">←</span></a>
       </div>
     </header>
   );
