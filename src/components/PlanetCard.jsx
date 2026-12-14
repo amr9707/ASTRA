@@ -1,8 +1,28 @@
 import PlanetArt from './PlanetArt.jsx';
 
-function PlanetCard({ planet, onSelect }) {
+// account اختياري: بيخليها تشتغل براحتها لحالها (زي هلق)، وبنفس الوقت
+// جاهزة لو يوم انضمت لنظام حسابات/مفضّلة متل يلي بفرع main
+function PlanetCard({ planet, onSelect, account }) {
+  const isFavorite = Boolean(account?.user?.favorites?.includes(planet.id));
+
+  const handleFavoriteClick = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    account.request('favorite', { id: planet.id });
+  };
+
   return (
-    <li className="border border-line rounded-card bg-panel overflow-hidden transition hover:border-muted hover:-translate-y-[3px] motion-reduce:transition-none">
+    <li className="relative border border-line rounded-card bg-panel overflow-hidden transition hover:border-muted hover:-translate-y-[3px] motion-reduce:transition-none">
+      {account?.user && (
+        <button
+          type="button"
+          className="absolute top-3 end-3 z-10 text-lg text-gold"
+          aria-label={isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}
+          onClick={handleFavoriteClick}
+        >
+          {isFavorite ? '♥' : '♡'}
+        </button>
+      )}
       <a
         className="block"
         href={`/planet/${planet.id}`}

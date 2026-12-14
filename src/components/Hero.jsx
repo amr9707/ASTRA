@@ -2,7 +2,10 @@ import PlanetArt from './PlanetArt.jsx';
 
 const BIGGEST_SIZE = 190;
 
-function Hero({ planets }) {
+// account اختياري هون بس مُستقبَل (مش مستخدم بالعرض): Hero بفرع main شكلها
+// مختلف كليًا (كاروسيل/slideshow)، فمش منطقي ننسخ شكلها هون — بس منخلي
+// المكوّن ما يطيح لو حد مرّرلها account بالغلط.
+function Hero({ planets, account }) {
   // أكبر كوكب بالقائمة بياخد أكبر حجم، والباقي بالنسبة الحقيقية
   const biggest = Math.max(...planets.map((planet) => planet.diameterKm), 1);
 
