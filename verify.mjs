@@ -17,6 +17,21 @@ async function verify() {
     const planets = await page
       .locator(".planet")
       .evaluateAll((a) => a.map((x) => x.pathname));
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 940 });
+      if (width === 390) await page.getByLabel("القائمة").click();
+      await page.getByRole("button", { name: "الكواكب", exact: true }).click();
+      const links = page.locator('#planet-links a[href^="/planet/"]');
+      const paths = await links.evaluateAll((items) =>
+        items.map((item) => item.pathname),
+      );
+      if (paths.length !== 8 || paths.join() !== planets.join())
+        throw Error("Incorrect planet links");
+      const path = width === 390 ? "/planet/neptune" : "/planet/saturn";
+      await page.locator('#planet-links a[href="' + path + '"]').click();
+      await page.waitForURL("**" + path);
+      await page.locator("#planet-links").waitFor({ state: "hidden" });
+    }
     for (const path of ["/", "/sun", "/milky-way", "/about", ...planets]) {
       await page.goto(path);
       await page.waitForSelector("footer");
@@ -46,7 +61,10 @@ async function verify() {
     const email = "test-" + Date.now() + "@example.invalid";
     const password = crypto.randomUUID();
     const form = page.locator("dialog form");
-    const account = page.locator("header button").first();
+    const account = page
+      .locator("header button")
+      .filter({ hasText: /تسجيل الدخول|حسابي/ })
+      .first();
     async function credentials(pass) {
       await form.locator("[name=email]").fill(email);
       await form.locator("[name=password]").fill(pass);

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 export default function PlanetCard({ planet: p, account }) {
-  const saved = account.user?.favorites.includes(p.id);
+  const saved = Boolean(account?.user?.favorites?.includes(p.id));
   return (
     <li className="relative group">
       <Link
         className="planet flex flex-col items-center rounded-2xl border border-line hover:border-gold/70 pt-7 pb-4"
+        title={p.tagline}
         to={"/planet/" + p.id}
       >
         <img
@@ -17,9 +18,11 @@ export default function PlanetCard({ planet: p, account }) {
           {p.englishName}
         </span>
       </Link>
-      {account.user && (
+      {account?.user && (
         <button
           aria-label={"المفضلة " + p.name}
+          type="button"
+          title={saved ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
           aria-pressed={saved}
           disabled={account.busy}
           onClick={() => account.request("favorite", { id: p.id })}

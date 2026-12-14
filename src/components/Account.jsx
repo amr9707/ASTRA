@@ -22,7 +22,7 @@ export default function Account({ account }) {
         }}
       >
         <span className="material-symbols-outlined">person</span>
-        {user ? "حسابي" : "تسجيل الدخول"}
+        {user?.name ? "مرحبًا " + user.name : user ? "حسابي" : "تسجيل الدخول"}
       </button>
       <dialog
         ref={dialog}
