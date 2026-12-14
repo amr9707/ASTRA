@@ -79,7 +79,7 @@ function App() {
           <div className="flex items-baseline justify-between gap-4 flex-wrap mb-7">
             <h2 className="m-0 text-[34px] font-bold max-sm:text-[28px]">عن الموقع</h2>
           </div>
-          <p className="max-w-[640px] text-muted m-0">مشروع جماعي لعرض معلومات بسيطة عن كواكب المجموعة الشمسية. بدأنا بعطارد والزهرة، وسنضيف باقي الكواكب لاحقًا.</p>
+          <p className="max-w-[640px] text-muted m-0">مشروع جماعي لعرض معلومات بسيطة عن كواكب المجموعة الشمسية الثمانية، بنفس التصميم والتنسيق لكل كوكب.</p>
         </section>
       </main>
       <Footer />
