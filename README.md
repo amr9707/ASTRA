@@ -1,19 +1,59 @@
 # ASTRA | أسترا
 
-Arabic RTL solar system portal built with React 19, React Router, Vite and Tailwind CSS 4. The integrated project uses Omar’s dashboard and comparison table, Islam’s Earth, Mars and Jupiter pages, Hamza’s Sun, Milky Way and About pages, and Amr’s logo and three Stitch designs. The original Saturn.HTML is preserved separately.
+موقع عربي (RTL) تفاعلي عن المجموعة الشمسية، مبني بـ **React 19**، **React Router**، **Vite** و**Tailwind CSS 4**. مشروع جماعي ضمن مقرر برمجة الويب ١.
 
-## Run locally
+---
 
-Use Node 24 and run `npm ci` followed by `npm run dev`. Open the URL printed by Vite. Run `npm run build` and `npm run preview` to check the production bundle. Both Vite commands provide the local API. Serving the dist folder alone requires a separate API and SPA route fallback.
+## المحتوى والصفحات
 
-## Features
+| المسار (Route) | الصفحة | شو فيها |
+| --- | --- | --- |
+| `/` | الرئيسية | عرض الكواكب الثمانية بالترتيب، جدول مقارنة سريعة، وفلتر "المفضلة" لمن سجّل دخول |
+| `/planet/:id` | تفاصيل كوكب | صفحة تفاصيل عامة لأي كوكب (القصة، معلومة "هل تعلم؟"، الأرقام الأساسية)، أو صفحة مخصّصة فريدة لبعض الكواكب |
+| `/sun` | الشمس | صفحة مخصّصة عن الشمس |
+| `/milky-way` | مجرّة درب التبانة | صفحة مخصّصة عن المجرة |
+| `/about` | من نحن | تعريف بالفريق + نموذج تواصل (يتحقق محليًا فقط، ما بيرسل إيميل فعلي) |
+| `*` | 404 | صفحة "الصفحة غير موجودة" |
 
-- The dashboard shows eight planets, three featured destinations, a comparison table and a favorites filter. Visit /planet/saturn, /planet/uranus and /planet/neptune for the Stitch pages.
-- The usePlanets hook loads GET /api/planets from src/data/planets.js through Vite middleware. To use a hosted Mocki endpoint, set VITE_MOCKI_URL in .env.local to a URL returning the same eight-element JSON array in solar order and restart Vite.
-- useAccount handles registration, sign-in, session checks, logout and protected favorites. Choose تسجيل الدخول and إنشاء حساب جديد to create an account with an email and at least eight password characters. Hearts on the dashboard toggle saved planets.
-- Local demo accounts use scrypt password hashes and store favorites in .astra/users.json, excluded from Git. The HttpOnly session cookie lasts up to a day. Restarting Vite clears active sessions. Use test credentials. Public deployment needs a production account service, HTTPS, abuse protection and durable session storage.
-- The contact form validates locally and does not deliver email.
+## المزايا الرئيسية
 
-## Credits
+- **لوحة الكواكب**: ٨ كواكب، جدول مقارنة (البعد عن الشمس / طول السنة / القطر)، وفلتر مفضلة.
+- **صفحات مخصّصة**: الأرض، المريخ، المشتري، زحل، أورانوس ونبتون كل وحدة إلها تصميم خاص بدل الصفحة العامة.
+- **نظام حسابات**: تسجيل، دخول، خروج، وجلسة محفوظة بكوكي — يسمح بحفظ كواكب "مفضلة" مرتبطة بالحساب.
+- **Mock API**: الهوكة `usePlanets` بتجيب البيانات من `GET /api/planets`، وهاد المسار بيرد عليه middleware داخل Vite من `src/data/planets.js` مباشرة (بدون سيرفر أو قاعدة بيانات حقيقية). ممكن كمان توجيهه لرابط Mocki خارجي عبر متغيّر بيئة `VITE_MOCKI_URL`.
+- **نموذج تواصل** بصفحة "من نحن"، بتحقق صحة الحقول محليًا بالمتصفح.
 
-Planet textures come from the student repository, credited to James Hastings-Trew’s [Planet Pixel Emporium](https://planetpixelemporium.com/planets.html). Other illustrations come from the supplied designs, the Sun page assets and the team’s Unsplash links.
+## التشغيل محليًا
+
+```bash
+npm ci
+npm run dev
+```
+
+افتح الرابط يلي بيطبعه Vite بالطرفية.
+
+للتأكد من نسخة الإنتاج النهائية:
+
+```bash
+npm run build
+npm run preview
+```
+
+> ملاحظة: الحسابات التجريبية المحلية بتخزّن كلمات السر بشكل مشفّر (scrypt) والمفضلة بملف `.astra/users.json` (مستثنى من Git). الجلسة (كوكي) بتنتهي بعد يوم وبتنمسح كل ما تعيد تشغيل Vite. هاد مناسب للتجربة والعرض بس — نشر المشروع فعليًا على الإنترنت بيحتاج خدمة حسابات حقيقية و HTTPS.
+
+## من عمل شو
+
+المشروع تكامل من شغل أربع أشخاص على فروع منفصلة قبل ما يندمجوا بـ `main`:
+
+- **عمر** — لوحة الكواكب الرئيسية وجدول المقارنة، وبيانات الكواكب الأساسية (`src/data/planets.js`).
+- **إسلام** — صفحات الأرض، المريخ والمشتري المخصّصة.
+- **حمزة** — صفحات الشمس، مجرّة درب التبانة و"من نحن".
+- **عمرو** — اللوغو وثلاث تصاميم (زحل، أورانوس، نبتون)، نظام الحسابات (`useAccount`)، والتوجيه (Routing) الموحّد لربط كل الصفحات مع بعض.
+
+## إضافة كوكب جديد
+
+كل كوكب هو كائن واحد داخل `src/data/planets.js`. انسخ أحد الكائنات الموجودة وعدّل قيمه. صور الكواكب الثمانية جاهزة مسبقًا بـ `public/planets/` بنفس الاسم الإنجليزي للكوكب (مثلاً `earth.webp`).
+
+## الحقوق والمصادر
+
+صور الكواكب من [Planet Pixel Emporium](https://planetpixelemporium.com/planets.html) (James Hastings-Trew)، مبنية أصلًا على صور ناسا. باقي الرسومات من التصاميم المقدّمة وصفحة الشمس وروابط Unsplash الخاصة بالفريق.
