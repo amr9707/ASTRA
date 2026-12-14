@@ -130,7 +130,7 @@ function Portal() {
   }, [pathname, planets]);
   return (
     <>
-      <Header account={account} />
+      <Header account={account} planets={planets} />
       {isLoading ? (
         <p className="wrap">جارٍ التحميل…</p>
       ) : errorMessage ? (
