@@ -14,7 +14,6 @@ function App() {
 
   const planetId = currentPath.match(/^\/planet\/([^/]+)\/?$/)?.[1];
   const selectedPlanet = planets.find((planet) => planet.id === planetId);
-  // الكوكب التالي بالترتيب، وبعد الأخير بنرجع للأول
   const selectedIndex = planets.findIndex((planet) => planet.id === planetId);
   const otherPlanet = planets.length > 1 ? planets[(selectedIndex + 1) % planets.length] : null;
 
