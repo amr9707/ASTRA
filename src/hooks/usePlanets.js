@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getPlanets } from '../api/planetsApi.js';
 
-// هوك مخصص (custom hook): بيجيب بيانات الكواكب من الـ API، وبيرجع
-// حالتها عشان أي مكوّن يستخدمه بدون ما يكرر نفس كود useEffect/useState.
 export function usePlanets() {
   const [planets, setPlanets] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

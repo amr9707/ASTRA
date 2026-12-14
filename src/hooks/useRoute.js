@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 
-// هوك مخصص (custom hook): بيتابع مسار الصفحة الحالي (بدون مكتبة Router)،
-// وبيرجع المسار ودالة navigate للتنقل بين الصفحات.
 export function useRoute() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
