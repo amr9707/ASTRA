@@ -1,5 +1,3 @@
-// account اختياري: بدون ما يمرَّر، الهيدر بيشتغل متل ما كان بالضبط.
-// لو يوم تمرر (زي بفرع main)، بيبين مكان صغير لحالة الحساب.
 function Header({ activeSection = 'home', account }) {
   const linkClasses =
     'text-muted py-1 border-b-2 border-transparent hover:text-ink aria-[current=page]:text-ink aria-[current=page]:border-gold';

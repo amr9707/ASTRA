@@ -1,7 +1,5 @@
 import PlanetArt from './PlanetArt.jsx';
 
-// account اختياري: بيخليها تشتغل براحتها لحالها (زي هلق)، وبنفس الوقت
-// جاهزة لو يوم انضمت لنظام حسابات/مفضّلة متل يلي بفرع main
 function PlanetCard({ planet, onSelect, account }) {
   const isFavorite = Boolean(account?.user?.favorites?.includes(planet.id));
 

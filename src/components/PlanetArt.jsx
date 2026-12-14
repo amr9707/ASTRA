@@ -1,4 +1,3 @@
-// صورة الكوكب، وإن لم تتوفر صورة نرسم دائرة بلون الكوكب
 function PlanetArt({ id, color, image, size }) {
   if (image) {
     return (
