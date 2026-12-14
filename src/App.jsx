@@ -4,8 +4,6 @@ import MarsPage from "./Mars.jsx";
 import JupiterPage from "./Jupiter.jsx";
 function App() {
   const [page, setPage] = useState("earth");
-
-  // يرجّع الصفحة لفوق كل ما تغيّر الكوكب
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [page]);
