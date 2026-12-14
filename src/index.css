@@ -2,7 +2,6 @@
 @import "./sections.css";
 @config "../tailwind.config.js";
 
-/* ألوان وخط الموقع، معرّفين هون عشان Tailwind يصنع منهم كلاسات (bg-gold, text-muted...) */
 @theme {
   --color-bg: #07060c;
   --color-panel: #15111f;
@@ -18,7 +17,6 @@
   --breakpoint-md: 820px;
 }
 
-/* إعدادات عامة على التاغات نفسها، ما بتنعمل بكلاسات Tailwind */
 @layer base {
   html {
     scroll-behavior: smooth;
