@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "./sections.css";
+@config "../tailwind.config.js";
+
+/* ألوان وخط الموقع، معرّفين هون عشان Tailwind يصنع منهم كلاسات (bg-gold, text-muted...) */
+@theme {
+  --color-bg: #07060c;
+  --color-panel: #15111f;
+  --color-panel-2: #211a30;
+  --color-line: #342942;
+  --color-ink: #f0ebe1;
+  --color-muted: #a8aebb;
+  --color-gold: #d9ab5f;
+  --color-gold-hover: #e6bd78;
+  --radius-card: 14px;
+  --font-arabic: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 820px;
+}
+
+/* إعدادات عامة على التاغات نفسها، ما بتنعمل بكلاسات Tailwind */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    font: inherit;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  figure,
+  ul,
+  dl {
+    margin-top: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  small {
+    color: var(--color-muted);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

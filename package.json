@@ -1,0 +1,28 @@
+{
+  "name": "astra",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "vite build"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "5.3.1",
+    "@fontsource/tajawal": "^5.3.1",
+    "material-symbols": "^0.51.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.1"
+  }
+}
