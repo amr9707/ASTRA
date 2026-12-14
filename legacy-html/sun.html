@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الشمس | أسترا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            ar: ['Tajawal', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            gold: { DEFAULT: '#d9a858', light: '#e8bf74', deep: '#c49039' },
+            ink: { nav: '#0d0c12', card: '#140f1e', panel: '#1e1f2c', stat: '#202631', foot: '#05060a' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background:
+        linear-gradient(180deg, #130c1c 0%, #0f0a17 22%, #0a0912 42%, #070e13 58%, #061217 78%, #04181c 100%);
+      background-color: #0a0912;
+    }
+    .stars {
+      background-image:
+        radial-gradient(1px 1px at 12% 8%, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 46% 31%, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(1px 1px at 83% 44%, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(1px 1px at 63% 52%, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(1px 1px at 22% 63%, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1px 1px at 92% 71%, rgba(103,232,249,.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 35% 78%, rgba(103,232,249,.45) 50%, transparent 51%),
+        radial-gradient(1px 1px at 58% 88%, rgba(255,255,255,.35) 50%, transparent 51%);
+    }
+    .hud-title {
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 97% 100%, 3% 100%, 0 70%);
+    }
+    .hero-shade {
+      background:
+        linear-gradient(0deg, #0e1018 0%, rgba(14,16,24,.92) 22%, rgba(14,16,24,.55) 45%, rgba(14,16,24,0) 70%),
+        linear-gradient(270deg, rgba(14,16,24,.35) 0%, rgba(14,16,24,0) 60%);
+    }
+    .sun-glow {
+      background: radial-gradient(circle, #f2a516 0%, #eea01a 58%, rgba(238,160,26,.55) 64%, rgba(180,110,20,.25) 78%, rgba(120,70,10,0) 100%);
+    }
+    .fusion-card {
+      background:
+        radial-gradient(ellipse at 15% 95%, rgba(120,70,30,.28) 0%, rgba(20,15,29,0) 55%),
+        #140f1d;
+    }
+    .cta-card {
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(40,60,80,.35) 0%, rgba(18,17,31,0) 50%),
+        radial-gradient(ellipse at 15% 90%, rgba(70,45,30,.25) 0%, rgba(18,17,31,0) 55%),
+        #12111f;
+    }
+  </style>
+</head>
+<body class="text-white antialiased min-h-screen">
+
+  <!-- ===== Header / Navigation ===== -->
+  <header class="bg-ink-nav border-b border-white/5 sticky top-0 z-50">
+    <div class="max-w-[1340px] mx-auto px-4 md:px-6 h-[64px] xl:h-[78px] flex items-center justify-between">
+      <!-- Right: logo -->
+      <a href="#" class="flex items-center gap-3 xl:gap-4">
+        <img src="assets/astra-logo.png" alt="ASTRA Space Logo" class="hidden sm:block h-9 text-[13px] font-bold text-white">
+        <div class="leading-tight">
+          <div class="text-[18px] xl:text-[21px] font-extrabold tracking-tight">ASTRA | أسترا</div>
+          <div class="text-[11px] text-white/70 mt-0.5">بوابة استكشاف الفضاء</div>
+        </div>
+      </a>
+
+      <!-- Center: links -->
+      <nav class="hidden xl:flex items-center gap-11 text-[17px] text-white/85 font-medium">
+        <a href="#" class="hover:text-white">الرئيسية</a>
+        <div class="relative" id="planets-menu">
+          <button type="button" id="planets-btn" class="flex items-center gap-2 hover:text-white">
+            الكواكب
+            <svg class="w-3 h-3 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </button>
+          <div id="planets-dropdown" class="hidden absolute top-full right-0 mt-4 w-56 rounded-xl bg-[#14121d] border border-white/10 shadow-2xl py-2 text-[15px]">
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب عطارد (Mercury)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب الزهرة (Venus)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب الأرض (Earth)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب المريخ (Mars)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب المشتري (Jupiter)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب زحل (Saturn)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب أورانوس (Uranus)</a>
+            <a href="#" class="block px-4 py-2 hover:bg-white/5">كوكب نبتون (Neptune)</a>
+          </div>
+        </div>
+        <a href="#" class="px-5 py-2 rounded-lg bg-[#c9a063] text-[#1a1208] font-bold border border-[#e2bd80]/60 shadow-[0_0_14px_rgba(201,160,99,.25)]">الشمس</a>
+        <a href="milky-way.html" class="hover:text-white">مجرة درب التبانة</a>
+        <a href="about.html" class="hover:text-white">من نحن</a>
+      </nav>
+
+      <!-- Left: badge + avatar -->
+      <div class="flex items-center gap-3 xl:gap-4">
+        <span class="hidden md:flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#141a26] border border-white/5 text-[12px] text-white/80">
+          <span class="w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_6px_#67e8f9]"></span>
+          مشروع برمجة الويب 1
+        </span>
+        <button type="button" class="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-gold flex items-center justify-center text-[#5a3d12]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </button>
+        <!-- Mobile menu toggle (below 1280px) -->
+        <button type="button" id="mobile-menu-btn" aria-label="القائمة" aria-expanded="false" class="xl:hidden w-10 h-10 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-white/85">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/5 bg-ink-nav">
+      <nav class="max-w-[1340px] mx-auto px-4 md:px-6 py-3 flex flex-col text-[16px] text-white/85 font-medium">
+        <a href="#" class="py-2.5 hover:text-white">الرئيسية</a>
+        <button type="button" id="mobile-planets-btn" class="py-2.5 flex items-center justify-between hover:text-white">
+          الكواكب
+          <svg class="w-3 h-3 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div id="mobile-planets" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-x-6 pr-4 pb-2 text-[14px] text-white/70">
+          <a href="#" class="py-1.5 hover:text-white">كوكب عطارد (Mercury)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب الزهرة (Venus)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب الأرض (Earth)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب المريخ (Mars)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب المشتري (Jupiter)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب زحل (Saturn)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب أورانوس (Uranus)</a>
+          <a href="#" class="py-1.5 hover:text-white">كوكب نبتون (Neptune)</a>
+        </div>
+        <a href="#" class="my-1 self-start px-5 py-2 rounded-lg bg-[#c9a063] text-[#1a1208] font-bold border border-[#e2bd80]/60">الشمس</a>
+        <a href="milky-way.html" class="py-2.5 hover:text-white">مجرة درب التبانة</a>
+        <a href="about.html" class="py-2.5 hover:text-white">من نحن</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stars">
+    <div class="max-w-[1340px] mx-auto px-4 md:px-6">
+
+      <!-- ===== Breadcrumb row ===== -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-6">
+        <div class="flex flex-wrap items-center gap-1.5 text-[13px] text-white/75">
+          <a href="#" class="hover:text-white">الرئيسية</a>
+          <span>/</span>
+          <a href="#" class="hover:text-white">الأجرام النجمية</a>
+          <span>/</span>
+          <span class="text-[26px] font-bold text-gold leading-none">الشمس</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 md:gap-4">
+          <a href="#" class="flex items-center gap-3 px-4 md:px-5 py-2.5 rounded-full bg-[#1a1626] text-[15px] md:text-[18px] font-bold text-white/90 hover:text-white">
+            العودة للمجموعة الشمسية
+            <span class="text-gold text-[15px]">&#10140;</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-5 md:px-7 py-2.5 rounded-full bg-gradient-to-b from-[#e3b46b] to-[#c9934a] text-[#2a1a06] text-[15px] md:text-[18px] font-bold shadow-[0_4px_16px_rgba(201,147,74,.35)]">
+            مجرة درب التبانة
+            <span>&larr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===== Tagline pill ===== -->
+      <div class="flex mt-5">
+        <span class="flex items-center gap-2 px-4 py-1.5 rounded-2xl md:rounded-full bg-[#2a1a14] border border-[#5a3a20]/60 text-[12px] text-[#e3b46b]">
+          <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-gold"></span>
+          نجم المجموعة الشمسية • قلب المنظومة النابض • مفتاح استمرار الحياة
+        </span>
+      </div>
+
+      <!-- ===== Hero ===== -->
+      <section class="mt-3 rounded-2xl overflow-hidden border border-white/10 bg-[#0e1018] relative">
+        <!-- HUD title bar -->
+        <div class="relative min-h-[52px] md:h-[66px] bg-gradient-to-b from-[#1a1f27] to-[#12161c] border-b border-white/5 flex justify-center">
+          <div class="absolute inset-x-0 top-1/2 h-px bg-white/5"></div>
+          <div class="hud-title relative px-5 md:px-10 py-2 md:py-0 md:h-[58px] flex items-center text-center bg-gradient-to-b from-[#202630] to-[#161b22] border-x border-b border-white/15">
+            <h2 class="text-[16px] md:text-[24px] xl:text-[28px] font-extrabold text-white/90">
+              <span class="text-[#e8c88f]">الشمس</span> | قلب النظام الشمسي والفرن النووي
+            </h2>
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"></div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="relative xl:h-[700px]">
+          <img src="assets/sun-hero.png" alt="الشمس" class="absolute inset-x-0 top-0 w-full h-[260px] md:h-[420px] xl:h-auto object-cover object-top [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]">
+          <div class="absolute inset-0 hero-shade"></div>
+
+          <!-- Overlay content -->
+          <div class="relative pt-[170px] md:pt-[300px] xl:pt-0 xl:absolute xl:inset-x-0 xl:bottom-0 px-5 md:px-10 xl:px-14 pb-6 md:pb-9">
+            <p class="font-mono text-[11px] md:text-[13px] font-bold tracking-wider text-[#e8bf74]" dir="ltr" style="text-align:right">SOLAR OBSERVATORY FEED // HELIO-01</p>
+            <h1 class="mt-3 text-[44px] md:text-[60px] xl:text-[68px] font-extrabold leading-none">
+              الشمس <span dir="ltr" class="inline-block text-[#d9a858] text-[32px] md:text-[46px] xl:text-[52px] font-bold">(The Sun)</span>
+            </h1>
+            <p class="mt-5 md:mt-6 max-w-[860px] text-[16px] md:text-[18px] xl:text-[20px] leading-[1.75] font-medium text-white/90">
+              النجم الحارق الذي يدور حوله كل شيء، والمولد النووي الهائل الذي يزود منظومتنا بالدفء والنور، محتجزاً في جاذبيته الجبارة ثمانية كواكب وملايين الأجرام التائهة في الفضاء السحيق.
+            </p>
+
+            <!-- Stats -->
+            <div class="mt-7 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+              <div class="rounded-lg bg-[#202631]/90 border border-white/5 px-4 py-3.5">
+                <div class="text-[13px] text-white/70">النوع الطيفي</div>
+                <div class="mt-1.5 text-[14px] font-mono text-gold">قزم أصفر (G2V)</div>
+              </div>
+              <div class="rounded-lg bg-[#202631]/90 border border-white/5 px-4 py-3.5">
+                <div class="text-[13px] text-white/70">الكتلة الكلية</div>
+                <div class="mt-1.5 text-[14px] font-mono text-gold">99.86% من المنظومة</div>
+              </div>
+              <div class="rounded-lg bg-[#202631]/90 border border-white/5 px-4 py-3.5">
+                <div class="text-[13px] text-white/70">القطر النجمي</div>
+                <div class="mt-1.5 text-[14px] font-mono text-gold">1,392,700 كم</div>
+              </div>
+              <div class="rounded-lg bg-[#202631]/90 border border-white/5 px-4 py-3.5">
+                <div class="text-[13px] text-white/70">حرارة السطح</div>
+                <div class="mt-1.5 text-[14px] font-mono font-bold text-white">5,500° مئوية</div>
+              </div>
+              <div class="rounded-lg bg-[#202631]/90 border border-white/5 px-4 py-3.5">
+                <div class="text-[13px] text-white/70">حرارة اللب</div>
+                <div class="mt-1.5 text-[14px] font-mono font-bold text-white">15,000,000° م</div>
+              </div>
+              <div class="rounded-lg bg-[#202631]/90 border border-white/5 px-4 py-3.5">
+                <div class="text-[13px] text-white/70">زمن وصول الضوء</div>
+                <div class="mt-1.5 text-[14px] font-mono text-gold">8 د 20 ثانية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Metrics + Size comparison ===== -->
+      <section class="mt-10 md:mt-16 grid grid-cols-1 xl:grid-cols-[1.42fr_1fr] gap-6 xl:gap-7">
+        <!-- Astrometric metrics -->
+        <div class="rounded-2xl bg-ink-card border border-white/5 px-5 md:px-10 pt-8 md:pt-11 pb-8">
+          <div class="flex items-center gap-2.5 text-[12px] font-bold text-[#d9a858]">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+            <span>المعايير القياسية // <span class="font-mono">ASTROMETRIC METRICS</span></span>
+          </div>
+          <h2 class="mt-4 text-[24px] md:text-[33px] leading-snug font-extrabold">الهيمنة الكتلية والمقاييس الكونية الفائقة</h2>
+          <p class="mt-4 text-[16px] leading-[1.9] text-white/75">
+            تمثل الشمس العملاق الأوحد في مدارنا المحلي، حيث تتجمع فيها الغالبية الساحقة من المادة بنسبة تناهز <span class="text-gold font-bold">99.86%</span>، تاركةً الكواكب الثمانية، بما فيها كوكب المشتري وزحل العائلة، وجميع المذنبات والكويكبات للتقاسم نسبة ضئيلة جداً لا تتجاوز 0.14%.
+          </p>
+
+          <div class="mt-7 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-md bg-ink-panel px-4 py-3 sm:py-0 sm:h-[50px]">
+              <span class="text-[15px] font-medium text-white/90">معدل حجم الشمس مقارنة بالأرض</span>
+              <span class="font-mono text-[14px] text-gold">1.3 مليون ضعف الأرض</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-md bg-ink-panel px-4 py-3 sm:py-0 sm:h-[50px]">
+              <span class="text-[15px] font-medium text-white/90">الجاذبية السطحية (Surface Gravity)</span>
+              <span class="font-mono text-[14px] text-gold">274 m/s² (28 ضعف الأرض)</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-md bg-ink-panel px-4 py-3 sm:py-0 sm:h-[50px]">
+              <span class="text-[15px] font-medium text-white/90">سرعة الإفلات المداري (Escape Velocity)</span>
+              <span class="font-mono text-[14px] text-gold">617.5 km/s</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-md bg-ink-panel px-4 py-3 sm:py-0 sm:h-[50px]">
+              <span class="text-[15px] font-medium text-white/90">العمر التقديري للنجم الحالي</span>
+              <span class="font-mono text-[14px] text-gold">4.6 مليار سنة (في منتصف العمر)</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-md bg-ink-panel px-4 py-3 sm:py-0 sm:h-[50px]">
+              <span class="text-[15px] font-medium text-white/90">دورة الدوران التفاضلية حول المحور</span>
+              <span class="font-mono text-[14px] text-gold">25 يوماً (الاستواء) - 35 يوماً (القطبين)</span>
+            </div>
+          </div>
+
+          <div class="mt-10 xl:mt-14 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+            <span class="flex items-center gap-2 font-mono text-[11px] sm:text-[13px] text-white/60" dir="rtl">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+              <span dir="ltr">DISTANCE TO EARTH: 1.000 AU (~149,597,870 KM)</span>
+            </span>
+            <span class="font-mono text-[12px] font-bold text-[#d9a858]">مرصد SOHO / SDO</span>
+          </div>
+        </div>
+
+        <!-- Size comparison -->
+        <div class="rounded-2xl bg-ink-card border border-white/5 px-5 md:px-7 pt-8 md:pt-12 pb-9">
+          <div class="text-[13px] text-[#d9a858]">مقارنة الحجم المذهلة</div>
+          <h3 class="mt-2 text-[21px] font-extrabold">قطر الشمس مقابل الأرض (109:1)</h3>
+          <p class="mt-3 text-[13px] leading-[1.9] text-white/75">
+            إذا تخيلنا الشمس بحجم كرة سلة، فإن كوكب الأرض بأكمله لن يتعدى حجم رأس دبوس صغير بقطر يبلغ مليمترين يطفو على مسافة 26 متراً.
+          </p>
+
+          <!-- Visualization -->
+          <div class="mt-12 -mx-2 h-[160px] sm:h-[200px] flex justify-center xl:block">
+          <div class="relative shrink-0 w-[400px] xl:w-auto h-[200px] max-sm:scale-[.78] origin-top">
+            <div class="absolute left-[18px] top-0 w-[250px] h-[200px] overflow-hidden">
+              <div class="absolute left-[38px] top-[14px] w-[172px] h-[172px] rounded-full bg-[#f2a516] shadow-[0_0_40px_22px_rgba(240,160,22,.55),0_0_90px_40px_rgba(200,120,20,.3)] flex items-center justify-center">
+                <span class="text-[13px] font-bold text-[#3a2206]">الشمس (109x)</span>
+              </div>
+            </div>
+            <div class="absolute left-[230px] w-[120px] top-[100px] border-t border-dashed border-white/40"></div>
+            <span class="absolute left-[262px] top-[80px] font-mono text-[11px] font-bold text-white" dir="ltr">149.6M KM</span>
+            <span class="absolute left-[352px] top-[96px] w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_6px_#67e8f9]"></span>
+            <span class="absolute left-[318px] top-[124px] text-[11px] font-bold text-cyan-300">الأرض (1x)</span>
+          </div>
+          </div>
+
+          <!-- Hydrogen fuel -->
+          <div class="mt-10 xl:mt-24 rounded-lg bg-[#202631] px-5 py-5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[14px] font-bold">استهلاك الوقود الهيدروجيني حتى الآن</span>
+              <span class="font-mono text-[13px] text-gold">48%</span>
+            </div>
+            <div class="mt-2 h-[7px] rounded-full bg-[#171b25] overflow-hidden">
+              <div class="h-full w-[48%] rounded-full bg-gradient-to-l from-[#f0b45a] to-[#e9a84a]"></div>
+            </div>
+            <p class="mt-2.5 text-[12px] text-white/65">متبقي نحو 5 مليارات سنة حتى مرحلة العملاق الأحمر</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chapter 1: Fusion ===== -->
+      <section class="mt-12 md:mt-20 rounded-2xl fusion-card border border-white/5 px-5 md:px-10 xl:px-14 py-8 md:py-14">
+        <div class="grid grid-cols-1 xl:grid-cols-[1.65fr_1fr] gap-8 xl:gap-14 items-start">
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2d1f12] border border-[#5a3a20]/60 text-[12px] text-[#e3b46b]">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+              الفصل الأول: فيزياء الطاقة
+            </span>
+            <h2 class="mt-5 text-[28px] md:text-[40px] xl:text-[46px] font-extrabold leading-[1.3]">المفاعل النووي الكوني والاندماج الهيدروجيني</h2>
+            <p class="mt-5 text-[16px] md:text-[18px] leading-[1.8] font-bold text-white/95">
+              في كل ثانية تمر، تدمج الشمس في قلبها الفائق الحرارة والضغط نحو <span class="text-[#e3b46b]">600 مليون طن</span> من أنوية الهيدروجين لتتحول إلى <span class="text-[#e3b46b]">596 مليون طن</span> من غاز الهيليوم.
+            </p>
+            <p class="mt-4 text-[15px] leading-[1.95] text-white/70">
+              أين تذهب الأربعة ملايين طن المتبقية من الكتلة المفقودة في الثانية الواحدة؟ تتحول بالكامل وبشكل مباشر إلى طاقة إشعاعية خام وفقاً لمعادلة أينشتاين الشهيرة (E = mc²). هذه الطاقة التدميرية الهائلة هي ذاتها التي تسرح عبر الفضاء لتنير سماء كوكبنا وتبعث الدفء اللازم لإشعال شرارة الحياة.
+            </p>
+            <div class="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+              <div>
+                <div class="flex items-center gap-2 text-[18px] font-bold text-[#e3b46b]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg>
+                  ضغط اللب المركزي
+                </div>
+                <div class="mt-2 font-mono text-[13px] font-bold text-white/90">250 مليار ضعف جوي أرضي (Atmospheres)</div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 text-[18px] font-bold text-[#e3b46b]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.2" fill="currentColor"/></svg>
+                  رحلة الفوتون للخارج
+                </div>
+                <div class="mt-2 font-mono text-[13px] font-bold text-white/90">100,000 إلى 200,000 سنة من اللب إلى السطح</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative xl:mt-14 rounded-lg overflow-hidden h-[260px] md:h-[390px]">
+            <img src="assets/sun-fusion.png" alt="الاندماج النووي في قلب الشمس" class="w-full h-full object-cover">
+            <span class="absolute bottom-3 right-0 px-5 py-2.5 bg-[#0c1016]/90 border border-white/10 font-mono text-[13px] tracking-wider text-white/70" dir="ltr">CORE FUSION // P-P CHAIN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chapter 2: Layers ===== -->
+      <section class="mt-12 md:mt-20">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1e1d2a] border border-white/5 text-[12px] text-[#e3b46b]">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+          الفصل الثاني: البنية الداخلية
+        </span>
+        <div class="mt-3 flex flex-col xl:flex-row items-start justify-between gap-3 xl:gap-10">
+          <h2 class="text-[28px] md:text-[40px] xl:text-[46px] font-extrabold leading-tight xl:whitespace-nowrap">تشريح النجم: طبقات الشمس الخمس</h2>
+          <p class="max-w-[500px] text-[14px] md:text-[15px] leading-[1.9] text-white/70">
+            تتوزع الشمس في بنية طبقية متراصة، حيث تتدرج درجات الحرارة والكثافة من قلب المفاعل النووي وحتى الغلاف الجوي الملتوهج.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-5">
+          <!-- 1 -->
+          <div class="rounded-xl bg-ink-card border border-white/5 px-6 pt-8 pb-5 flex flex-col min-h-[320px] xl:min-h-[402px]">
+            <span class="w-[46px] h-[46px] rounded-full bg-[#f2a516] text-[#3a2206] flex items-center justify-center text-[20px] font-bold">1</span>
+            <div class="mt-4 font-mono text-[13px] font-bold text-[#e8bf74]" dir="ltr" style="text-align:right">THE SOLAR CORE</div>
+            <h3 class="mt-3 text-[26px] font-bold">اللب الفائق</h3>
+            <p class="mt-2 text-[14px] leading-[2] text-white/70">مركز الشمس ومرجلها النووي، يشغل 25% من نصف قطرها وتصل حرارته إلى 15 مليون درجة مئوية تحت ضغط يسحق الذرات.</p>
+            <div class="mt-auto rounded-md bg-[#100c18] px-3 py-2.5 text-[13px] font-bold text-[#e3b46b]">الحرارة: 15,000,000° م</div>
+          </div>
+          <!-- 2 -->
+          <div class="rounded-xl bg-ink-card border border-white/5 px-6 pt-8 pb-5 flex flex-col min-h-[320px] xl:min-h-[402px]">
+            <span class="w-[46px] h-[46px] rounded-full text-white flex items-center justify-center text-[22px] font-bold">2</span>
+            <div class="mt-4 font-mono text-[13px] font-bold text-white/85" dir="ltr" style="text-align:right">RADIATIVE ZONE</div>
+            <h3 class="mt-3 text-[26px] font-bold">منطقة الإشعاع</h3>
+            <p class="mt-2 text-[14px] leading-[2] text-white/70">طبقة سميكة تنتقل فيها الطاقة عن طريق الإشعاع الكهرومغناطيسي، حيث تتصادم فوتونات الضوء ملايين المرات لتعبر ببطء شديد.</p>
+            <div class="mt-auto rounded-md bg-[#100c18] px-3 py-2.5 text-[13px] font-bold text-white">الحرارة: 7,000,000° إلى 2,000,000° م</div>
+          </div>
+          <!-- 3 -->
+          <div class="rounded-xl bg-ink-card border border-white/5 px-6 pt-8 pb-5 flex flex-col min-h-[320px] xl:min-h-[402px]">
+            <span class="w-[46px] h-[46px] rounded-full text-[#e3b46b] flex items-center justify-center text-[22px] font-bold">3</span>
+            <div class="mt-4 font-mono text-[13px] font-bold text-[#c79059]" dir="ltr" style="text-align:right">CONVECTIVE ZONE</div>
+            <h3 class="mt-3 text-[26px] font-bold leading-[1.75]">منطقة الحمل الحراري</h3>
+            <p class="mt-2 text-[14px] leading-[2] text-white/70">تيارات البلازما الضخمة التي تغلي كالمرجل الساخن، حيث تصعد المادة الحارة للأعلى وتهبط الباردة لأسفل لنقل الحرارة.</p>
+            <div class="mt-auto rounded-md bg-[#100c18] px-3 py-2.5 text-[13px] font-bold text-[#e3b46b]">الحرارة: 2,000,000° م</div>
+          </div>
+          <!-- 4 -->
+          <div class="rounded-xl bg-ink-card border border-white/5 px-6 pt-8 pb-5 flex flex-col min-h-[320px] xl:min-h-[402px]">
+            <span class="w-[46px] h-[46px] rounded-full bg-[#f2a516] text-[#3a2206] flex items-center justify-center text-[20px] font-bold">4</span>
+            <div class="mt-4 font-mono text-[13px] font-bold text-white/85" dir="ltr" style="text-align:right">PHOTOSPHERE</div>
+            <h3 class="mt-3 text-[26px] font-bold">الغلاف الضوئي</h3>
+            <p class="mt-2 text-[14px] leading-[2] text-white/70">سطح الشمس المرئي لأعيننا، ومنه ينبعث الضوء المرئي نحو الفضاء وتظهر عليه البقع الشمسية الناتجة عن تعقد المجال المغناطيسي.</p>
+            <div class="mt-auto rounded-md bg-[#100c18] px-3 py-2.5 text-[13px] font-bold text-[#e3b46b]">الحرارة: 5,500° م</div>
+          </div>
+          <!-- 5 -->
+          <div class="rounded-xl bg-ink-card border border-white/5 px-6 pt-8 pb-5 flex flex-col min-h-[320px] xl:min-h-[402px]">
+            <span class="w-[46px] h-[46px] rounded-full bg-[#8ef0f6] text-[#0b2a33] flex items-center justify-center text-[20px] font-bold">5</span>
+            <div class="mt-4 font-mono text-[13px] font-bold text-[#c79059]" dir="ltr" style="text-align:right">SOLAR CORONA</div>
+            <h3 class="mt-3 text-[26px] font-bold">الهالة التاجية</h3>
+            <p class="mt-2 text-[14px] leading-[2] text-white/70">الغلاف الجوي الخارجي الممتد لملايين الكيلومترات، في لغز فيزيائي ترتفع فيه الحرارة مجدداً لتتجاوز مليون درجة بشكل صادم.</p>
+            <div class="mt-auto rounded-md bg-[#100c18] px-3 py-2.5 text-[13px] font-bold text-[#e3b46b]">الحرارة: 1,000,000° إلى 3,000,000° م</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chapter 3: Space weather ===== -->
+      <section class="mt-14 md:mt-24 grid grid-cols-1 xl:grid-cols-[1.75fr_1fr] gap-8 xl:gap-10 items-start">
+        <div>
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4a1418] border border-[#7a2a2a]/50 text-[12px] text-[#f0b0a0]">
+            <svg class="w-3.5 h-3.5 text-[#f0b45a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg>
+            الفصل الثالث: الطقس الفضائي والنشاط الشمسي
+          </span>
+          <h2 class="mt-4 text-[28px] md:text-[40px] xl:text-[46px] font-extrabold leading-[1.3]">العواصف والرياح الشمسية والشواظ الشمسي</h2>
+          <p class="mt-5 text-[16px] md:text-[17px] leading-[1.9] font-bold text-white/95">
+            الشمس ليست قرصاً هادئاً، بل كرة بلازمية ثائرة تقذف باستمرار تياراً من الجسيمات المشحونة يُعرف باسم <span class="text-[#e3b46b]">الرياح الشمسية (Solar Wind)</span> بسرعة تتراوح بين 300 و800 كم/ثانية.
+          </p>
+          <p class="mt-4 text-[15px] leading-[1.95] text-white/70">
+            حين تلتف خطوط الحقل المغناطيسي الشمسي وتنفجر بعنف، تطلق مقذوفات كتلية إكليلية (CME) تؤثر مباشرة على الأرض.
+          </p>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="rounded-xl bg-[#181f28] border border-white/5 px-6 py-6">
+              <h4 class="flex items-start gap-2.5 text-[18px] font-bold leading-[1.5]">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="m5 5 3 3M16 16l3 3M3 9l3-3M18 21l3-3"/></svg>
+                تهديد الأقمار الصناعية وشبكات الطاقة
+              </h4>
+              <p class="mt-3 text-[13px] leading-[2.1] text-white/65">العواصف الجيومغناطيسية العنيفة قادرة على تعطيل أنظمة الملاحة (GPS)، وإتلاف الدوائر الكهربائية في الأقمار وإسقاط شبكات الكهرباء القارية.</p>
+            </div>
+            <div class="rounded-xl bg-[#181f28] border border-white/5 px-6 py-6">
+              <h4 class="flex items-start gap-2.5 text-[18px] font-bold leading-[1.5]">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 12h16M4 16h16M8 4v16M12 4v16M16 4v16"/></svg>
+                روعة الشفق القطبي (Aurora)
+              </h4>
+              <p class="mt-3 text-[13px] leading-[2.1] text-white/65">يقوم الغلاف المغناطيسي الأرضي بحمايتنا عبر توجيه الجسيمات القاتلة إلى القطبين، لتصطدم بذرات الأكسجين والنيتروجين مشكلة ستائر ضوئية ساحرة.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden h-[340px] md:h-[460px] xl:h-[520px]">
+          <img src="assets/sun-storm.png" alt="العواصف الشمسية والغلاف المغناطيسي للأرض" class="w-full h-full object-cover">
+          <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/80 to-transparent"></div>
+          <div class="absolute bottom-6 md:bottom-10 right-0 left-0 px-4 text-center">
+            <div class="text-[13px] font-bold text-[#e3b46b]">درع الأرض المغناطيسي (Magnetosphere)</div>
+            <div class="mt-2 text-[14px] font-bold text-white">يحمي الحضارة البشرية من الإشعاعات الكونية القاتلة</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chapter 4: Importance for life ===== -->
+      <section class="mt-14 md:mt-24 rounded-2xl bg-[#100e1b] border border-white/5 px-5 md:px-10 xl:px-16 pt-10 md:pt-14 pb-10 md:pb-14 text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2a1a14] border border-[#5a3a20]/50 text-[12px] text-[#e3b46b]">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20 14 10"/></svg>
+          الفصل الرابع: المحرك البيولوجي للكون
+        </span>
+        <h2 class="mt-4 text-[28px] md:text-[40px] xl:text-[46px] leading-[1.3] font-extrabold">أهمية الشمس للحياة على كوكب الأرض</h2>
+        <p class="mt-3 max-w-[900px] mx-auto text-[15px] md:text-[16px] leading-[1.95] text-white/70">
+          دون الشمس، سيكون كوكب الأرض صخرة متجمدة وميتة تسبح في ظلام مطلق عند درجة حرارة تقترب من الصفر المطلق (-270° م). إنها المهندس الحيوي الأول لنظامنا البيئي.
+        </p>
+
+        <div class="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 xl:gap-8 xl:px-12 text-right">
+          <div class="rounded-xl bg-ink-panel px-6 xl:px-8 pt-7 xl:pt-8 pb-8 xl:min-h-[290px]">
+            <span class="flex w-[52px] h-[52px] rounded-lg bg-[#0a0d14] items-center justify-center text-gold">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20 14 10"/></svg>
+            </span>
+            <h3 class="mt-8 text-[22px] font-bold">عملية التمثيل الضوئي</h3>
+            <p class="mt-3 text-[14px] leading-[2.1] text-white/65">تستقبل النباتات والعوالق البحرية فوتونات الضوء الشمسي لتحول الماء وثاني أكسيد الكربون إلى سكريات وأكسجين، وهو الأساس الكيميائي الذي يبني سلاسل الغذاء لجميع الكائنات الحية.</p>
+          </div>
+          <div class="rounded-xl bg-ink-panel px-6 xl:px-8 pt-7 xl:pt-8 pb-8 xl:min-h-[290px]">
+            <span class="flex w-[52px] h-[52px] rounded-lg bg-[#0a0d14] items-center justify-center text-gold">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>
+            </span>
+            <h3 class="mt-8 text-[22px] font-bold">دورة المياه الهيدرولوجية</h3>
+            <p class="mt-3 text-[14px] leading-[2.1] text-white/65">تقوم الحرارة الشمسية بتبخير مياه المحيطات والبحار ورفعها إلى الغلاف الجوي لتتكاثف كغيوم وتسقط أمطاراً عذبة تغذي الأنهار والمياه الجوفية وتحافظ على استقرار اليابسة.</p>
+          </div>
+          <div class="rounded-xl bg-ink-panel px-6 xl:px-8 pt-7 xl:pt-8 pb-8 xl:min-h-[290px]">
+            <span class="flex w-[52px] h-[52px] rounded-lg bg-[#0a0d14] items-center justify-center text-gold">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>
+            </span>
+            <h3 class="mt-8 text-[22px] font-bold">المناخ واستقرار الفصول</h3>
+            <p class="mt-3 text-[14px] leading-[2.1] text-white/65">التسخين الشمسي غير المتساوي لسطح الأرض وميلان محورها يولد الرياح، ويحرك التيارات المحيطية الدافئة، ويصنع الفصول الأربعة المنظمة للحياة الطبيعية والزراعة.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CTA ===== -->
+      <section class="mt-12 md:mt-14 rounded-2xl cta-card border border-white/5 px-5 md:px-10 xl:px-14 pt-8 md:pt-10 pb-8 md:pb-12">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-8 xl:gap-10">
+          <div class="max-w-[600px]">
+            <p class="font-mono text-[11px] md:text-[13px] font-bold tracking-wider text-[#e8bf74]" dir="ltr" style="text-align:right">WAYPOINT 10 OF 12 • ASTRA CELESTIAL NAVIGATOR</p>
+            <h2 class="mt-3 text-[28px] md:text-[40px] xl:text-[46px] font-extrabold leading-[1.3]">واصل رحلتك عبر أرجاء الكون</h2>
+            <p class="mt-3 text-[14px] md:text-[15px] leading-[2] text-white/75">استكشف الكواكب التي تدور في حماية الشمس وجاذبيتها، أو انطلق نحو الأعماق الشاسعة لمجرة درب التبانة لاكتشاف موقع شمسنا على ذراع الجبار المعين.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 xl:-mt-24 xl:shrink-0 xl:whitespace-nowrap">
+            <a href="#" class="px-6 xl:px-10 py-4 xl:py-6 rounded-lg bg-[#16131f]/60 text-[16px] xl:text-[17px] font-bold text-white/90 text-center hover:text-white">الكواكب: عطارد (الأقرب للشمس)</a>
+            <a href="#" class="flex items-center justify-center gap-3 px-8 xl:px-16 py-4 xl:py-6 rounded-lg bg-gradient-to-b from-[#e0ad62] to-[#c9934a] text-[#1e1406] text-[17px] xl:text-[19px] font-bold shadow-[0_6px_24px_rgba(201,147,74,.3)]">
+              استكشف مجرة درب التبانة
+              <span>&larr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="h-[80px] xl:h-[170px]"></div>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="bg-ink-foot">
+    <div class="max-w-[1340px] mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.1fr_1.3fr_1.3fr_1fr] gap-8 xl:gap-10">
+        <div>
+          <div class="text-[22px] font-extrabold">ASTRA | أسترا</div>
+          <p class="mt-3 text-[13px] leading-[2] text-white/65 max-w-[290px]">منصة علمية وتفاعلية لاستكشاف المجموعة الشمسية ومجرات الكون، مُصممة وفق أحدث تقنيات الويب الحديثة لنقل روعة الفضاء إلى المستكشف العربي.</p>
+          <p class="mt-4 flex items-center gap-1.5 text-[13px] font-bold text-[#d9a858]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+            كلية علوم الحاسب - فريق أسترا
+          </p>
+        </div>
+        <div>
+          <h4 class="text-[17px] font-bold">الكواكب الصخرية</h4>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-white/70">
+            <li><a href="#" class="hover:text-white">كوكب عطارد (Mercury)</a></li>
+            <li><a href="#" class="hover:text-white">كوكب الزهرة (Venus)</a></li>
+            <li><a href="#" class="hover:text-white">كوكب الأرض ومساره (Earth)</a></li>
+            <li><a href="#" class="hover:text-white">كوكب المريخ الأحمر (Mars)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[17px] font-bold">العمالقة الغازية والجليدية</h4>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-white/70">
+            <li><a href="#" class="hover:text-white">كوكب المشتري (Jupiter)</a></li>
+            <li><a href="#" class="hover:text-white">كوكب زحل ذو الحلقات (Saturn)</a></li>
+            <li><a href="#" class="hover:text-white">كوكب أورانوس (Uranus)</a></li>
+            <li><a href="#" class="hover:text-white">كوكب نبتون الأزرق (Neptune)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[17px] font-bold">الأجرام والمجرات</h4>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-white/70">
+            <li><a href="#" class="hover:text-white">الشمس - نجم المجموعة الشمسية</a></li>
+            <li><a href="milky-way.html" class="hover:text-white">مجرة درب التبانة وذراع الجبار</a></li>
+            <li><a href="about.html" class="hover:text-white">فريق العمل والأهداف الأكاديمية</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 xl:mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <p class="text-[13px] text-white/75">مشروع برمجة الويب 1 - كلية علوم الحاسب - فريق أسترا © 2026</p>
+        <p class="font-mono text-[12px] font-bold text-white/45" dir="ltr"><span class="text-[#b89a5a]">ONLINE</span> &nbsp;•&nbsp; ASTRA OBSERVATORY v1.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Planets dropdown in the navigation bar
+    (function () {
+      var btn = document.getElementById('planets-btn');
+      var menu = document.getElementById('planets-dropdown');
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        menu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target)) menu.classList.add('hidden');
+      });
+
+      // Mobile / tablet menu (below 1280px)
+      var mBtn = document.getElementById('mobile-menu-btn');
+      var mMenu = document.getElementById('mobile-menu');
+      mBtn.addEventListener('click', function () {
+        var open = mMenu.classList.toggle('hidden') === false;
+        mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.getElementById('mobile-planets-btn').addEventListener('click', function () {
+        document.getElementById('mobile-planets').classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
