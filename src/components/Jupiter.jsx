@@ -37,7 +37,7 @@ function JupiterPage({ onGoMars }) {
       name: "أوروبا (Europa)",
       tag: "محيط مائي خفي",
       size: "3,122 KM",
-      color: "from-amber-100 to-stone-500",
+      color: "from-amber-100 to-amber-500",
       text: "قمر ذو قشرة جليدية ملساء مخططة بشقوق عميقة، تشير البيانات الحديثة إلى وجود محيط مائي سائل شاسع تحتها.",
       foot: ["سمك الجليد", "15 - 25 كم"],
     },
@@ -60,19 +60,19 @@ function JupiterPage({ onGoMars }) {
   ];
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#07090f] text-white">
+    <div dir="rtl" className="min-h-screen text-white">
       <main id="top" className="px-5 md:px-16 py-8">
         <p className="text-xs text-gray-500 mb-6">
           الرئيسية / الكواكب / المشتري
         </p>
-        <span className="inline-block text-xs text-amber-400 border border-amber-500/30 bg-amber-500/10 rounded-full px-4 py-1.5 mb-4">
+        <span className="text-xs text-amber-400 border border-amber-500/30 bg-amber-500/10 rounded-full px-4 py-1.5 mb-4">
           الكوكب الخامس • عملاق المجموعة الشمسية • سيد الكواكب الغازية
         </span>
         <h1 className="text-4xl md:text-5xl font-extrabold mb-3">
           كوكب المشتري <span className="text-amber-400">(Jupiter)</span> — حامي
           النظام الشمسي
         </h1>
-        <p className="text-gray-400 leading-8 max-w-3xl mb-10">
+        <p className="text-gray-400 max-w-3xl mb-10">
           الهيكل الأعظم في نظامنا الكوكبي، مكتسح الجاذبية الكونية ومولد أعتى
           العواصف الإعصارية في الفضاء القريب، حيث تفوق كتلته مجتمعةً كتلة بقية
           الكواكب بنصفين ونصف.
@@ -88,22 +88,22 @@ function JupiterPage({ onGoMars }) {
                   <p className="text-gray-400 text-xs">{s.title}</p>
                   <p className="text-lg font-bold">{s.value}</p>
                 </div>
-                <span className="text-amber-400 text-xs font-mono">
+                <span className="text-amber-400 text-xs">
                   {s.code}
                 </span>
               </div>
             ))}
           </div>
           <div
-            className="lg:col-span-2 relative min-h-[420px] rounded-2xl overflow-hidden border border-white/10 bg-cover bg-center order-1 lg:order-2"
+            className="lg:col-span-2 relative min-h-[420px] rounded-2xl border border-white/10 bg-cover bg-center order-1 lg:order-2"
             style={{
-              backgroundColor: "#3b2414",
+              backgroundColor: "black",
               backgroundImage:
-                "linear-gradient(to top, #07090f 5%, transparent 60%), url('/art/16.jpg')",
+                "linear-gradient(to top, black 0%, transparent 60%), url('/art/16.jpg')",
             }}
           >
             <span
-              className="absolute top-4 right-4 text-xs font-mono text-gray-300 bg-black/50 px-3 py-1 rounded-full"
+              className="absolute top-4 right-4 text-xs text-gray-300 bg-black/50 px-3 py-1 rounded-full"
               dir="ltr"
             >
               MASS: 1.898 × 10²⁷ KG
@@ -126,12 +126,12 @@ function JupiterPage({ onGoMars }) {
           </div>
         </section>
         <section className="grid lg:grid-cols-2 gap-5 mb-16">
-          <div className="bg-[#0f1320] border border-white/10 rounded-2xl p-6">
+          <div className="bg-amber-950/30 border border-white/10 rounded-2xl p-6">
             <p className="text-amber-400 text-xs mb-2">الجيولوجيا الكيميائية</p>
             <h3 className="text-2xl font-bold mb-3">
               تركيب الكوكب الغازي ومحيط الهيدروجين المعدني
             </h3>
-            <p className="text-gray-400 text-sm leading-7 mb-5">
+            <p className="text-gray-400 text-sm mb-5">
               لا يمتلك المشتري سطحاً صلباً بالمعنى الجيولوجي، فإذا حاولت مركبة
               فضائية الهبوط عليه ستغوص تدريجياً عبر طبقات كثيفة وخانقة من الغاز
               دون أن ترتطم بأي أرضية، حتى تتفكك بفعل الضغط والحرارة الساحقين.
@@ -153,18 +153,18 @@ function JupiterPage({ onGoMars }) {
               ))}
             </div>
             <h4 className="font-bold mb-1">المحيط المعدني الثقيل</h4>
-            <p className="text-gray-400 text-sm leading-7">
+            <p className="text-gray-400 text-sm">
               في الأعماق القصوى يتحول الهيدروجين تحت ضغط ملايين الأجواء إلى حالة
               سائلة فائقة الموصلية الكهربائية (هيدروجين معدني)، وهو المحرك
               الجبار للحقل المغناطيسي الأقوى بين جميع الكواكب.
             </p>
           </div>
-          <div className="bg-[#0f1320] border border-white/10 rounded-2xl p-6">
+          <div className="bg-gray-900 border border-white/10 rounded-2xl p-6">
             <p className="text-amber-400 text-xs mb-2">ظواهر كونية متطرفة</p>
             <h3 className="text-2xl font-bold mb-3">
               البقعة الحمراء العظيمة (The Great Red Spot)
             </h3>
-            <p className="text-gray-400 text-sm leading-7 mb-5">
+            <p className="text-gray-400 text-sm mb-5">
               عاصفة إعصارية هائلة عالية الضغط تستعر في النصف الجنوبي للكوكب منذ
               ما لا يقل عن 350 سنة من الرصد البشري المستمر. يبلغ اتساع هذه
               البقعة ما يزيد عن 16,000 كم، أي يمكن أن تستطيع ابتلاع كوكب الأرض
@@ -181,7 +181,7 @@ function JupiterPage({ onGoMars }) {
                 </div>
               ))}
             </div>
-            <p className="text-gray-400 text-xs leading-6 border border-amber-500/20 rounded-xl p-3">
+            <p className="text-gray-400 text-xs border border-amber-500/20 rounded-xl p-3">
               يعود اللون الأحمر الفريد إلى تفاعل الأشعة فوق البنفسجية الشمسية مع
               مركبات كبريتيد الهيدروجين والأمونيا في الطبقات الجوية العليا
               للمشتري.
@@ -199,14 +199,14 @@ function JupiterPage({ onGoMars }) {
             أول أجرام سماوية اكتُشفت تدور حول كوكب آخر غير الأرض، وتشكل في مجملها
             عوالم متكاملة ومتباينة.
           </p>
-          <p className="text-xs font-mono text-gray-500 mb-4" dir="ltr">
+          <p className="text-xs text-gray-500 mb-4" dir="ltr">
             TOTAL GRAVITATIONAL SATELLITES: 95
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {moons.map((m) => (
               <article
                 key={m.name}
-                className="bg-[#0f1320] border border-white/10 rounded-2xl overflow-hidden"
+                className="bg-black border border-white/10 rounded-2xl"
               >
                 <div className="h-40 flex items-center justify-center bg-black relative">
                   <div
@@ -222,10 +222,10 @@ function JupiterPage({ onGoMars }) {
                 <div className="p-5">
                   <p className="text-amber-400 text-xs mb-1">{m.tag}</p>
                   <h4 className="font-bold mb-2">{m.name}</h4>
-                  <p className="text-gray-400 text-sm leading-7 mb-4">
+                  <p className="text-gray-400 text-sm mb-4">
                     {m.text}
                   </p>
-                  <div className="flex justify-between text-xs text-gray-500 border-t border-white/10 pt-3">
+                  <div className="flex justify-between text-xs text-gray-500 border-t border-white/10">
                     <span>{m.foot[0]}</span>
                     <span className="text-amber-400">{m.foot[1]}</span>
                   </div>
@@ -241,7 +241,7 @@ function JupiterPage({ onGoMars }) {
             <div className="w-14 h-14 rounded-full bg-amber-600"></div>
             <div className="absolute w-3 h-3 rounded-full bg-cyan-400 top-12 right-24"></div>
             <p
-              className="absolute bottom-3 text-[10px] font-mono text-amber-400"
+              className="absolute bottom-3 text-[10px] text-amber-400"
               dir="ltr"
             >
               GRAVITATIONAL CROSS-SECTION: 1.898E27 KG
@@ -254,7 +254,7 @@ function JupiterPage({ onGoMars }) {
             <h3 className="text-3xl font-bold mb-4">
               درع الأرض الفضائي: مكنسة المذنبات الكبرى
             </h3>
-            <p className="text-gray-400 text-sm leading-7 mb-5">
+            <p className="text-gray-400 text-sm mb-5">
               لولا كوكب المشتري، لربما لم تتطور الحياة الذكية قط على كوكب الأرض.
               تعمل جاذبيته الاستثنائية كخائط صد كوني هائل ومكنسة فلكية، حيث يحرف
               مسار معظم المذنبات والكويكبات الشاردة القادمة من سحابة أورت وحزام
@@ -265,7 +265,7 @@ function JupiterPage({ onGoMars }) {
                 <h4 className="font-bold text-sm mb-1">
                   حادثة شوميكر-ليفي 9 (1994)
                 </h4>
-                <p className="text-gray-400 text-xs leading-6">
+                <p className="text-gray-400 text-xs">
                   اصطدمت شظايا المذنب بالمشتري بطاقة تعادل ملايين القنابل
                   النووية، ما برهن مدى قدرته على حمايتنا.
                 </p>
@@ -274,7 +274,7 @@ function JupiterPage({ onGoMars }) {
                 <h4 className="font-bold text-sm mb-1">
                   استقرار المدارات الداخلية
                 </h4>
-                <p className="text-gray-400 text-xs leading-6">
+                <p className="text-gray-400 text-xs">
                   ينظم المشتري توزيع حزام الكويكبات بينه وبين المريخ عبر فجوات
                   كيرکوود، فتكون الأرض أبعد عن الخطر.
                 </p>
@@ -282,17 +282,17 @@ function JupiterPage({ onGoMars }) {
             </div>
           </div>
         </section>
-        <section className="flex flex-col sm:flex-row justify-between items-center gap-4 bg-[#0f1320] border border-white/10 rounded-2xl p-6 mb-12">
+        <section className="flex flex-col sm:flex-row justify-between items-center gap-4 bg-gray-900 border border-white/10 rounded-2xl p-6 mb-12">
           <div className="text-right">
             <h3 className="font-bold">استكشف الكوكب التالي في رحلتك الفلكية</h3>
-            <p className="text-gray-400 text-xs mt-1">
+            <p className="text-gray-400 text-xs">
               انتقل إلى جوهرة المجموعة الشمسية ذات الحلقات المهيبة، كوكب زحل
               (Saturn)
             </p>
           </div>
           <button
             onClick={onGoMars}
-            className="bg-black border border-white/20 hover:border-amber-400 text-sm px-5 py-2 rounded-lg whitespace-nowrap transition"
+            className="bg-black border border-white/20 hover:border-amber-400 text-sm px-5 py-2 rounded-lg"
           >
             ← كوكب المريخ
           </button>
