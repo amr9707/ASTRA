@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { planets } from './src/data/planets.js';
 
-// Mock API مكتوب بـ JavaScript: يرد على GET /api/planets ببيانات planets.js
 function handlePlanets(request, response) {
   if (request.method !== 'GET') {
     response.statusCode = 405;
