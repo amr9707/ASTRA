@@ -1,0 +1,304 @@
+.bg-page-sun {
+  background: linear-gradient(
+    180deg,
+    #130c1c 0%,
+    #0f0a17 22%,
+    #0a0912 42%,
+    #070e13 58%,
+    #061217 78%,
+    #04181c 100%
+  );
+}
+.bg-page-milky {
+  background: linear-gradient(
+    180deg,
+    #120b1b 0%,
+    #100a18 30%,
+    #0c0a14 60%,
+    #0a0912 100%
+  );
+}
+.bg-page-about {
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(60, 40, 90, 0.35) 0%,
+      rgba(10, 9, 18, 0) 45%
+    ),
+    linear-gradient(180deg, #14131f 0%, #12111c 30%, #0f0e18 60%, #0c0b14 100%);
+}
+
+/* Scattered star field */
+.stars {
+  background-size: 400px 400px;
+  background-image:
+    radial-gradient(
+      1px 1px at 12% 8%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 46% 31%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 83% 44%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 63% 52%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 22% 63%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 92% 71%,
+      rgba(103, 232, 249, 0.5) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 35% 78%,
+      rgba(103, 232, 249, 0.45) 50%,
+      transparent 51%
+    ),
+    radial-gradient(
+      1px 1px at 58% 88%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 51%
+    );
+}
+
+/* =========================================================
+   Sun page
+   ========================================================= */
+.hud-title {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 97% 100%, 3% 100%, 0 70%);
+}
+.sun-hero-shade {
+  background:
+    linear-gradient(
+      0deg,
+      #0e1018 0%,
+      rgba(14, 16, 24, 0.92) 22%,
+      rgba(14, 16, 24, 0.55) 45%,
+      rgba(14, 16, 24, 0) 70%
+    ),
+    linear-gradient(270deg, rgba(14, 16, 24, 0.35) 0%, rgba(14, 16, 24, 0) 60%);
+}
+.fusion-card {
+  background:
+    radial-gradient(
+      ellipse at 15% 95%,
+      rgba(120, 70, 30, 0.28) 0%,
+      rgba(20, 15, 29, 0) 55%
+    ),
+    #140f1d;
+}
+.cta-card {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(40, 60, 80, 0.35) 0%,
+      rgba(18, 17, 31, 0) 50%
+    ),
+    radial-gradient(
+      ellipse at 15% 90%,
+      rgba(70, 45, 30, 0.25) 0%,
+      rgba(18, 17, 31, 0) 55%
+    ),
+    #12111f;
+}
+
+/* =========================================================
+   Milky Way page
+   ========================================================= */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.mw-hero-shade {
+  background: linear-gradient(
+    0deg,
+    #0e1018 0%,
+    rgba(14, 16, 24, 0.9) 18%,
+    rgba(14, 16, 24, 0.5) 42%,
+    rgba(14, 16, 24, 0.15) 70%,
+    rgba(14, 16, 24, 0.35) 100%
+  );
+}
+/* CSS-drawn black hole with accretion disk */
+.bh-wrap {
+  background:
+    radial-gradient(ellipse at 50% 55%, #2a1408 0%, #0b0a10 60%), #07080c;
+}
+.bh-disk {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 240, 200, 0.95) 0%,
+    #ffb347 22%,
+    #e0661a 42%,
+    rgba(160, 50, 10, 0.6) 60%,
+    rgba(0, 0, 0, 0) 72%
+  );
+  filter: blur(2px);
+}
+.bh-ring {
+  background: conic-gradient(
+    from 200deg,
+    #fff2c8,
+    #ffb347,
+    #e0661a,
+    #7a2a08,
+    #e0661a,
+    #ffcf80,
+    #fff2c8
+  );
+  filter: blur(3px);
+}
+.bh-jet {
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(230, 230, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(4px);
+}
+.collision-card {
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(20, 90, 100, 0.22) 0%,
+      rgba(23, 26, 36, 0) 55%
+    ),
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(60, 40, 90, 0.25) 0%,
+      rgba(23, 26, 36, 0) 50%
+    ),
+    #161a24;
+}
+.gallery-card img {
+  transition: transform 0.6s ease;
+}
+.gallery-card:hover img {
+  transform: scale(1.06);
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.map-arms {
+  transform-origin: 270px 220px;
+  animation: spin-slow 240s linear infinite;
+}
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.pulse {
+  animation: pulse-ring 2.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   About page
+   ========================================================= */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 33, 46, 0.82) 0%,
+    rgba(22, 24, 35, 0.82) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mission-card {
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(34, 211, 238, 0.1) 0%,
+      rgba(22, 24, 35, 0) 55%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(30, 33, 46, 0.85) 0%,
+      rgba(22, 24, 35, 0.85) 100%
+    );
+}
+.stack-card {
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(217, 168, 88, 0.14) 0%,
+      rgba(22, 24, 35, 0) 50%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(30, 33, 46, 0.85) 0%,
+      rgba(22, 24, 35, 0.85) 100%
+    );
+}
+.member-card {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.member-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  border-radius: 0.5rem;
+  background: #0d0f18;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.8rem 1rem;
+  font-size: 14px;
+  color: #fff;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+.field:focus {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+.field[aria-invalid="true"] {
+  border-color: rgba(248, 113, 113, 0.7);
+}
+select.field {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .map-arms,
+  .pulse {
+    animation: none;
+  }
+  .member-card,
+  .gallery-card img {
+    transition: none;
+  }
+}

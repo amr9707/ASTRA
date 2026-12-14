@@ -1,70 +1,169 @@
-import { useEffect, useState } from 'react';
-import Header from './components/Header.jsx';
-import Footer from './components/Footer.jsx';
-import Hero from './components/Hero.jsx';
-import PlanetCard from './components/PlanetCard.jsx';
-import PlanetDetails from './components/PlanetDetails.jsx';
-import { getPlanets } from './api/planetsApi.js';
-import './index.css';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  useParams,
+  Link,
+} from "react-router-dom";
+import { useEffect, useState } from "react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import PlanetCard from "./components/PlanetCard";
+import PlanetDetails from "./components/PlanetDetails";
+import CompareTable from "./components/CompareTable";
+import Earth from "./components/Earth";
+import Mars from "./components/Mars";
+import Jupiter from "./components/Jupiter";
+import Saturn from "./components/Saturn";
+import Uranus from "./components/Uranus";
+import Neptune from "./components/Neptune";
+import Sun from "./pages/SunPage";
+import Galaxy from "./pages/MilkyWayPage";
+import About from "./pages/AboutPage";
+import NotFound from "./pages/NotFoundPage";
+import { usePlanets } from "./hooks/usePlanets";
+import { useAccount } from "./hooks/useAccount";
+import "./index.css";
+import "./portal.css";
 
-function App() {
-  const [planets, setPlanets] = useState([]);
-  const [selectedPlanet, setSelectedPlanet] = useState(null);
-  const [selectionCount, setSelectionCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState('');
-
+function Home({ planets, account }) {
+  const [filter, setFilter] = useState(
+    new URLSearchParams(location.search).has("favorites"),
+  );
+  const favorites = filter && account.user;
+  const list = favorites
+    ? planets.filter((p) => account.user.favorites.includes(p.id))
+    : planets;
   useEffect(() => {
-    let isMounted = true;
-
-    getPlanets()
-      .then((planetData) => {
-        if (isMounted) setPlanets(planetData);
-      })
-      .catch((error) => {
-        if (isMounted) setErrorMessage(error.message);
-      })
-      .finally(() => {
-        if (isMounted) setIsLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
+    if (location.hash)
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
-
-  function handleSelect(planet) {
-    setSelectedPlanet(planet);
-    setSelectionCount((previous) => previous + 1);
-  }
-
-  function handleClose() {
-    setSelectedPlanet(null);
-  }
-
-  function handleReset() {
-    setSelectedPlanet(null);
-    setSelectionCount(0);
-  }
-
   return (
-    <div className="site-shell">
-      <Header activeSection={selectedPlanet ? 'planets' : 'home'} />
-      <main>
-        <Hero />
-        <section className="planet-section container" id="planets">
-          <div className="section-intro"><div><p className="eyebrow">01 / بداية الاستكشاف</p><h2>أول محطتين</h2></div><p>كوكبان صخريان، لكن لكل واحد منهما شخصية مختلفة تماماً.</p></div>
-          {isLoading && <p className="empty-message">جاري تحميل الكواكب...</p>}
-          {!isLoading && errorMessage && <p className="empty-message">{errorMessage}</p>}
-          {!isLoading && !errorMessage && <div className="planet-grid">{planets.map((planet) => <PlanetCard key={planet.id} planet={planet} isSelected={selectedPlanet?.id === planet.id} onSelect={handleSelect} />)}</div>}
-          <div className="selection-summary"><span>عدد مرات الاختيار: {selectionCount}</span>{selectionCount > 0 && <button type="button" onClick={handleReset}>إعادة الضبط</button>}</div>
-          <PlanetDetails planet={selectedPlanet} onClose={handleClose} />
+    <main>
+      <Hero />
+      <div className="wrap">
+        <section id="planets" className="py-10">
+          <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+            <h2 className="text-3xl font-bold">كواكب المجموعة الشمسية</h2>
+            {account.user ? (
+              <button className="text-gold" onClick={() => setFilter(!filter)}>
+                {favorites ? "كل الكواكب" : "المفضلة ♡"}
+              </button>
+            ) : (
+              <span className="text-muted text-sm">
+                مرتّبة حسب البعد عن الشمس
+              </span>
+            )}
+          </div>
+          {account.error && <p role="alert">{account.error}</p>}
+          {!list.length && (
+            <p>اضغط على القلب بجانب الكوكب لإضافته إلى المفضلة.</p>
+          )}
+          <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            {list.map((p) => (
+              <PlanetCard key={p.id} planet={p} account={account} />
+            ))}
+          </ul>
         </section>
-        <section className="about-section container" id="about"><div className="about-mark">✦</div><div><p className="eyebrow">02 / عن أسترا</p><h2>نتعلّم بالدهشة.</h2><p>صُمّمت أسترا لتجعل المعلومات الفلكية أقرب وأوضح. ابدأ من أقرب كوكب للشمس، ثم تابع رحلتك إلى عالم الزهرة المليء بالغيوم والحرارة.</p></div><a className="button button-outline" href="#planets">ابدأ الاستكشاف <span aria-hidden="true">←</span></a></section>
-      </main>
-      <Footer />
-    </div>
+        <section id="compare" className="py-10">
+          <h2 className="text-3xl font-bold mb-6">مقارنة الكواكب</h2>
+          <CompareTable planets={planets} />
+        </section>
+      </div>
+    </main>
   );
 }
-
-export default App;
+const pages = {
+  earth: Earth,
+  mars: Mars,
+  jupiter: Jupiter,
+  saturn: Saturn,
+  uranus: Uranus,
+  neptune: Neptune,
+};
+function Details({ planets }) {
+  const { id } = useParams();
+  const go = useNavigate();
+  const index = planets.findIndex((p) => p.id === id);
+  const planet = planets[index],
+    next = planets[index + 1];
+  const Page = pages[id];
+  if (!planet) return <NotFound />;
+  if (!Page)
+    return (
+      <main className="wrap">
+        <PlanetDetails
+          planet={planet}
+          otherPlanet={next}
+          onBack={() => go("/")}
+          onSelectOther={() => go("/planet/" + next.id)}
+        />
+      </main>
+    );
+  return (
+    <>
+      <Page onGoMars={() => go("/planet/mars")} />
+      {index < 5 && (
+        <div className="wrap flex justify-between py-6 text-gold">
+          <Link to={"/planet/" + planets[index - 1].id}>
+            → {planets[index - 1].name}
+          </Link>
+          <Link to={"/planet/" + next.id}>{next.name} ←</Link>
+        </div>
+      )}
+    </>
+  );
+}
+function Portal() {
+  const account = useAccount();
+  const { planets, isLoading, errorMessage } = usePlanets();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+    if (pathname === "/" || pathname.startsWith("/planet/"))
+      document.title =
+        "أسترا | " +
+        (planets.find((p) => pathname === "/planet/" + p.id)?.name ??
+          "المجموعة الشمسية");
+  }, [pathname, planets]);
+  return (
+    <>
+      <Header account={account} />
+      {isLoading ? (
+        <p className="wrap">جارٍ التحميل…</p>
+      ) : errorMessage ? (
+        <p className="wrap">
+          تعذّر تحميل الكواكب{" "}
+          <button onClick={() => location.reload()}>حاول مجددًا</button>
+        </p>
+      ) : (
+        <Routes>
+          <Route
+            path="/"
+            element={<Home planets={planets} account={account} />}
+          />
+          <Route path="/planet/:id" element={<Details planets={planets} />} />
+          <Route path="/sun" element={<Sun />} />
+          <Route path="/milky-way" element={<Galaxy />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      )}
+      <footer className="border-t border-line mt-10 py-7">
+        <div className="wrap flex justify-between text-sm text-muted">
+          <Link to="/">ASTRA | أسترا</Link>
+          <Link to="/about">مشروع برمجة الويب ١ · فريق أسترا</Link>
+        </div>
+      </footer>
+    </>
+  );
+}
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Portal />
+    </BrowserRouter>
+  );
+}

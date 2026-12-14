@@ -1,16 +1,37 @@
-function PlanetCard({ planet, isSelected, onSelect }) {
+import { Link } from "react-router-dom";
+export default function PlanetCard({ planet: p, account }) {
+  const saved = account.user?.favorites.includes(p.id);
   return (
-    <article className={`planet-card ${planet.id}-card ${isSelected ? 'selected' : ''}`}>
-      <div className="card-top"><span>{planet.number}</span><span>{planet.kind}</span></div>
-      <button className="planet-card-button" type="button" onClick={() => onSelect(planet)} aria-pressed={isSelected}>
-        <div className={`planet-visual ${planet.id}-visual`} aria-hidden="true"><div className="planet-surface" /></div>
-        <div className="card-info">
-          <div><h3>{planet.name} <small>{planet.englishName}</small></h3><p>{planet.tagline}</p></div>
-          <span className="round-arrow" aria-hidden="true">↗</span>
-        </div>
-      </button>
-    </article>
+    <li className="relative group">
+      <Link
+        className="planet flex flex-col items-center rounded-2xl border border-line hover:border-gold/70 pt-7 pb-4"
+        to={"/planet/" + p.id}
+      >
+        <img
+          src={p.image}
+          alt=""
+          className="w-[68%] max-w-28 transition-transform group-hover:scale-110"
+        />
+        <h3 className="mt-3 text-xl font-bold">{p.name}</h3>
+        <span className="text-sm text-muted tracking-wide">
+          {p.englishName}
+        </span>
+      </Link>
+      {account.user && (
+        <button
+          aria-label={"المفضلة " + p.name}
+          aria-pressed={saved}
+          disabled={account.busy}
+          onClick={() => account.request("favorite", { id: p.id })}
+          className={
+            "absolute top-1 left-2 material-symbols-outlined " +
+            (saved ? "text-gold" : "text-muted")
+          }
+          style={{ fontVariationSettings: saved ? '"FILL" 1' : '"FILL" 0' }}
+        >
+          favorite
+        </button>
+      )}
+    </li>
   );
 }
-
-export default PlanetCard;
