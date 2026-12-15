@@ -33,7 +33,7 @@ async function verify() {
     }
     for (const path of ["/", "/sun", "/milky-way", "/about", ...planets]) {
       await page.goto(path);
-      await page.waitForSelector("footer");
+      await page.waitForSelector("h1");
       await page.evaluate(() => document.fonts.ready);
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 940 });

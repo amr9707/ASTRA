@@ -127,12 +127,6 @@ function Portal() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       )}
-      <footer className="border-t border-line mt-10 py-7">
-        <div className="wrap flex justify-between text-sm text-muted">
-          <Link to="/">ASTRA | أسترا</Link>
-          <Link to="/about">مشروع برمجة الويب ١ · فريق أسترا</Link>
-        </div>
-      </footer>
     </>
   );
 }
