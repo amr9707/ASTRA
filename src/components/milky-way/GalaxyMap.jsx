@@ -25,7 +25,7 @@ const ARMS = [
   },
 ];
 
-function MapSvg() {
+export function MapSvg() {
   return (
     <svg viewBox="0 0 540 440" className="w-full h-auto block" role="img" aria-label="مخطط أذرع مجرة درب التبانة وموقع المجموعة الشمسية">
       <defs>
