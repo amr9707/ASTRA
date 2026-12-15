@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { CONTACT_SUBJECTS } from '../../data/about.jsx';
 import validateContact, { EMPTY_CONTACT } from '../../utils/validateContact.js';
 import { ChevronDownIcon } from '../Icons.jsx';
@@ -10,7 +9,7 @@ function Field({ id, label, error, children }) {
   return (
     <div>
       <label htmlFor={id} className="block text-[15px] font-bold mb-2">
-        {label} <span className="text-gold">*</span>
+        {label} <span className="text-gold-bright">*</span>
       </label>
       {children}
       {error && (
@@ -66,22 +65,16 @@ export default function ContactForm() {
   });
 
   return (
-    <div id="contact" className="glass rounded-2xl border border-white/5 px-5 md:px-10 pt-8 md:pt-10 pb-8 md:pb-10">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-3 text-[22px] md:text-[28px] font-extrabold">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]" />
-          استمارة التواصل المباشر
-        </h2>
-        <span className="hidden sm:inline font-mono text-[12px] text-white/45" dir="ltr">COMMS_LINK // UPLINK</span>
-      </div>
-      <p className="mt-4 text-[14px] leading-[1.9] text-white/65">
-        يسر فريق العمل استقبال ملاحظاتكم الأكاديمية واستفساراتكم حول المشروع الفلكي. املأ النموذج أدناه لبث رسالتك مباشرة إلى خادم المنصة.
+    <section id="contact" className="mt-16 scroll-mt-24 rounded-xl border border-white/10 bg-ink-navy p-6 md:p-10">
+      <h2 className="text-[28px] md:text-[34px] font-extrabold">تواصل معنا</h2>
+      <p className="mt-3 text-[15px] leading-[1.9] text-white/70">
+        يسعدنا استقبال ملاحظاتكم واستفساراتكم حول المشروع. املأ النموذج وسنرد عليك في أقرب وقت.
       </p>
 
       <form ref={formRef} onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Field id="name" label="الاسم الكامل" error={errors.name}>
-            <input {...a11y('name')} type="text" className="field" placeholder="مثال: د. إبراهيم الفلكي" autoComplete="name" />
+            <input {...a11y('name')} type="text" className="field" placeholder="اكتب اسمك" autoComplete="name" />
           </Field>
           <Field id="email" label="البريد الإلكتروني" error={errors.email}>
             <input
@@ -89,7 +82,7 @@ export default function ContactForm() {
               type="email"
               dir="ltr"
               className="field font-mono"
-              placeholder="astro.explorer@example.edu"
+              placeholder="name@example.com"
               autoComplete="email"
             />
           </Field>
@@ -111,38 +104,28 @@ export default function ContactForm() {
           </div>
         </Field>
 
-        <Field id="message" label="نص الرسالة أو الاستفسار الفلكي" error={errors.message}>
+        <Field id="message" label="نص الرسالة" error={errors.message}>
           <textarea
             {...a11y('message')}
-            rows={6}
+            rows={5}
             className="field resize-y"
-            placeholder="اكتب رسالتك، ملاحظاتك العلمية، أو انطباعك عن المنصة هنا..."
+            placeholder="اكتب رسالتك هنا..."
           />
         </Field>
 
-        <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-white/50">
-            <Link to="/" className="hover:text-white">الرئيسية</Link>
-            <span>/</span>
-            <span>عن المشروع</span>
-            <span>/</span>
-            <span className="font-bold text-cyan-300">من نحن وتواصل معنا</span>
-          </div>
-          <button
-            type="submit"
-            className="flex items-center justify-center gap-3 px-8 md:px-12 py-3.5 rounded-lg bg-gradient-to-b from-[#e0ad62] to-[#c9934a] text-[#1e1406] text-[17px] md:text-[19px] font-bold shadow-[0_6px_24px_rgba(201,147,74,.3)] hover:brightness-110 transition"
-          >
-            إرسال الرسالة عبر أسترا
-            <span aria-hidden="true">🚀</span>
-          </button>
-        </div>
+        <button
+          type="submit"
+          className="w-full sm:w-auto rounded-lg bg-gold-bright px-10 py-3 text-[16px] font-bold text-black hover:brightness-110 transition"
+        >
+          إرسال الرسالة
+        </button>
 
         {submitted && (
-          <div className="rounded-lg border border-cyan-300/30 bg-cyan-400/10 px-4 py-3 text-[14px] text-cyan-100" role="status">
-            تم استلام رسالتك بنجاح! شكراً لتواصلك مع فريق أسترا، سنرد عليك في أقرب وقت.
+          <div className="rounded-lg border border-gold-bright/30 bg-gold-bright/10 px-4 py-3 text-[14px] text-white" role="status">
+            تم استلام رسالتك بنجاح! شكراً لتواصلك مع فريق أسترا.
           </div>
         )}
       </form>
-    </div>
+    </section>
   );
 }
