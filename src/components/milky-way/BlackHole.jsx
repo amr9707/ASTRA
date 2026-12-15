@@ -1,6 +1,6 @@
 import { BLACK_HOLE_FACTS } from "../../data/milkyWay.jsx";
 
-function BlackHoleVisual() {
+export function BlackHoleVisual() {
   return (
     <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0b0d14]">
       <div className="px-5 py-3 bg-gradient-to-b from-[#1a1f27] to-[#12161c] border-b border-white/5 text-[14px] font-bold text-white/85">
