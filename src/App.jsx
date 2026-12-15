@@ -11,7 +11,8 @@ import { useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import PlanetCard from "./components/PlanetCard";
-import PlanetDetails from "./components/PlanetDetails";
+import Mercury from "./components/Mercury";
+import Venus from "./components/Venus";
 import CompareTable from "./components/CompareTable";
 import Earth from "./components/Earth";
 import Mars from "./components/Mars";
@@ -56,6 +57,8 @@ function Home({ planets }) {
   );
 }
 const pages = {
+  mercury: Mercury,
+  venus: Venus,
   earth: Earth,
   mars: Mars,
   jupiter: Jupiter,
@@ -67,31 +70,19 @@ function Details({ planets }) {
   const { id } = useParams();
   const go = useNavigate();
   const index = planets.findIndex((p) => p.id === id);
-  const planet = planets[index],
-    next = planets[index + 1];
   const Page = pages[id];
-  if (!planet) return <NotFound />;
-  if (!Page)
-    return (
-      <main className="wrap">
-        <PlanetDetails
-          planet={planet}
-          otherPlanet={next}
-          onBack={() => go("/")}
-          onSelectOther={() => go("/planet/" + next.id)}
-        />
-      </main>
-    );
+  if (index < 0 || !Page) return <NotFound />;
+  const previous = planets[index - 1];
+  const next = planets[index + 1];
+  const nextPath = next ? "/planet/" + next.id : "/sun";
   return (
     <>
-      <Page onGoMars={() => go("/planet/mars")} />
+      <Page onGoMars={() => go("/planet/mars")} onGoNext={() => go(nextPath)} />
       <div className="wrap flex justify-between py-6 text-gold">
-        <Link to={"/planet/" + planets[index - 1].id}>
-          → {planets[index - 1].name}
+        <Link to={previous ? "/planet/" + previous.id : "/sun"}>
+          → {previous?.name ?? "الشمس"}
         </Link>
-        <Link to={next ? "/planet/" + next.id : "/sun"}>
-          {next?.name ?? "الشمس"} ←
-        </Link>
+        <Link to={nextPath}>{next?.name ?? "الشمس"} ←</Link>
       </div>
     </>
   );
