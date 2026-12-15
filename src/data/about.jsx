@@ -1,8 +1,5 @@
 // Content for the About & Contact page.
 
-export const ABOUT_HERO_IMAGE =
-  'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1280px-The_Earth_seen_from_Apollo_17.jpg';
-
 export const ABOUT_STATS = [
   { label: 'أعضاء الفريق', value: '4 طلاب' },
   { label: 'صفحات الموقع', value: '12 صفحة' },
