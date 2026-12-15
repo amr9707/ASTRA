@@ -19,13 +19,7 @@
   );
 }
 .bg-page-about {
-  background:
-    radial-gradient(
-      ellipse at 85% 0%,
-      rgba(60, 40, 90, 0.35) 0%,
-      rgba(10, 9, 18, 0) 45%
-    ),
-    linear-gradient(180deg, #14131f 0%, #12111c 30%, #0f0e18 60%, #0c0b14 100%);
+  background: #000;
 }
 
 /* Scattered star field */
@@ -217,56 +211,11 @@
 /* =========================================================
    About page
    ========================================================= */
-.glass {
-  background: linear-gradient(
-    180deg,
-    rgba(30, 33, 46, 0.82) 0%,
-    rgba(22, 24, 35, 0.82) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.mission-card {
-  background:
-    radial-gradient(
-      ellipse at 0% 100%,
-      rgba(34, 211, 238, 0.1) 0%,
-      rgba(22, 24, 35, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(30, 33, 46, 0.85) 0%,
-      rgba(22, 24, 35, 0.85) 100%
-    );
-}
-.stack-card {
-  background:
-    radial-gradient(
-      ellipse at 0% 0%,
-      rgba(217, 168, 88, 0.14) 0%,
-      rgba(22, 24, 35, 0) 50%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(30, 33, 46, 0.85) 0%,
-      rgba(22, 24, 35, 0.85) 100%
-    );
-}
-.member-card {
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-.member-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
 /* Form fields */
 .field {
   width: 100%;
   border-radius: 0.5rem;
-  background: #0d0f18;
+  background: #070b14;
   border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 0.8rem 1rem;
   font-size: 14px;
@@ -280,8 +229,8 @@
   color: rgba(255, 255, 255, 0.4);
 }
 .field:focus {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+  border-color: rgba(245, 180, 0, 0.6);
+  box-shadow: 0 0 0 3px rgba(245, 180, 0, 0.12);
 }
 .field[aria-invalid="true"] {
   border-color: rgba(248, 113, 113, 0.7);
@@ -297,7 +246,6 @@ select.field {
   .pulse {
     animation: none;
   }
-  .member-card,
   .gallery-card img {
     transition: none;
   }
