@@ -8,8 +8,7 @@ async function verify() {
     });
     page.on("pageerror", (e) => console.log("ERROR", e.message));
     page.on("console", (m) => {
-      if (!m.text().includes("401") && m.type() === "error")
-        console.log(m.text().slice(0, 140));
+      if (m.type() === "error") console.log(m.text().slice(0, 140));
     });
     page.setDefaultTimeout(5000);
     await page.goto("/");
@@ -57,48 +56,7 @@ async function verify() {
     await page.locator('.goldButton[href="/planet/uranus"]').click();
     await page.waitForSelector("h1");
     await page.goto("/");
-    if (process.argv.includes("--layouts")) return;
-    const email = "test-" + Date.now() + "@example.invalid";
-    const password = crypto.randomUUID();
-    const form = page.locator("dialog form");
-    const account = page
-      .locator("header button")
-      .filter({ hasText: /تسجيل الدخول|حسابي/ })
-      .first();
-    async function credentials(pass) {
-      await form.locator("[name=email]").fill(email);
-      await form.locator("[name=password]").fill(pass);
-      await form.locator(".goldButton").click();
-    }
-    await account.click();
-    await form.getByText("إنشاء حساب جديد").click();
-    await credentials(password);
-    const favorite = page.getByRole("button", { name: "المفضلة زحل" });
-    await favorite.click();
-    await page.waitForSelector(
-      'button[aria-label="المفضلة زحل"][aria-pressed=true]',
-    );
-    await account.click();
-    await form.locator(".goldButton").click();
-    await favorite.waitFor({ state: "detached" });
-    if (
-      (
-        await page.request.post("/api/account/favorite", {
-          data: { id: "earth" },
-        })
-      ).status() !== 401
-    )
-      throw Error("Missing auth check");
-    await account.click();
-    await credentials("incorrect-password");
-    await form.locator("[role=alert]").waitFor();
-    await credentials(password);
-    await favorite.waitFor();
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForSelector(
-      'button[aria-label="المفضلة زحل"][aria-pressed=true]',
-    );
-    console.log("Account and favorites passed");
+    console.log("Navigation and layouts passed");
   } finally {
     await browser.close();
   }

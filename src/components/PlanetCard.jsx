@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-export default function PlanetCard({ planet: p, account }) {
-  const saved = Boolean(account?.user?.favorites?.includes(p.id));
+export default function PlanetCard({ planet: p }) {
   return (
     <li className="relative group">
       <Link
@@ -18,23 +17,6 @@ export default function PlanetCard({ planet: p, account }) {
           {p.englishName}
         </span>
       </Link>
-      {account?.user && (
-        <button
-          aria-label={"المفضلة " + p.name}
-          type="button"
-          title={saved ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
-          aria-pressed={saved}
-          disabled={account.busy}
-          onClick={() => account.request("favorite", { id: p.id })}
-          className={
-            "absolute top-1 left-2 material-symbols-outlined " +
-            (saved ? "text-gold" : "text-muted")
-          }
-          style={{ fontVariationSettings: saved ? '"FILL" 1' : '"FILL" 0' }}
-        >
-          favorite
-        </button>
-      )}
     </li>
   );
 }

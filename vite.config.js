@@ -1,4 +1,3 @@
-import { account } from "./server/account.js";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -19,11 +18,9 @@ function mockApi() {
   return {
     name: "astra-mock-api",
     configureServer(server) {
-      server.middlewares.use("/api/account", account);
       server.middlewares.use("/api/planets", handlePlanets);
     },
     configurePreviewServer(server) {
-      server.middlewares.use("/api/account", account);
       server.middlewares.use("/api/planets", handlePlanets);
     },
   };

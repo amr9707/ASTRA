@@ -30,21 +30,12 @@ header nav .active {
 .goldButton:hover {
   filter: brightness(1.1);
 }
-dialog input {
-  display: block;
-  width: 100%;
-  padding: 9px;
-  border: 1px solid #645371;
-  border-radius: 8px;
-  margin-top: 6px;
-  background: #0a0810;
-}
+
 .hero {
   background:
     radial-gradient(ellipse at 38% 80%, #291c3a, transparent 65%), #0b0912;
 }
-.hero:before,
-.stitch.stars {
+.hero:before {
   background-size:
     177px 213px,
     277px 231px,
@@ -82,43 +73,6 @@ dialog input {
 .planet img {
   filter: drop-shadow(0 7px 9px #0009);
 }
-.stitch {
-  overflow: hidden;
-  padding-top: 14px;
-}
-.stitch .text-primary {
-  color: #f3efe8;
-}
-.stitch :is(.text-secondary, .text-primary-fixed, .text-primary-fixed-dim) {
-  color: #d9ab5f;
-}
-.stitch :is(.text-secondary-fixed, .text-secondary-fixed-dim) {
-  color: #edbf79;
-}
-.stitch .text-on-surface-variant {
-  color: #c1bbca;
-}
-.stitch .bg-primary {
-  background: #d9ab5f;
-  color: #100918;
-}
-.stitch [class*="bg-surface-container"] {
-  background-color: #171121e0;
-  border: 1px solid #38275099;
-}
-.stitch [class*="bg-secondary/"] {
-  background: #c49a581a;
-}
-.stitch h1 {
-  font-size: clamp(30px, 3.4vw, 54px);
-  line-height: 1.48;
-}
-.stitch .font-code-telemetry {
-  direction: ltr;
-}
-.stitch .material-symbols-outlined {
-  line-height: 1;
-}
 @media (max-width: 820px) {
   .sky {
     width: min(100%, 510px);
@@ -132,20 +86,6 @@ dialog input {
   .hero a {
     padding: 10px 12px;
     font-size: 14px;
-  }
-  .stitch .flex {
-    flex-wrap: wrap;
-  }
-  .stitch .p-space-xl,
-  .stitch .p-space-lg {
-    padding: 16px;
-  }
-  .stitch .grid > * {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .stitch .material-symbols-outlined {
-    overflow-wrap: normal;
   }
 }
 

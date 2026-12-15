@@ -1,9 +1,8 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useRef, useState } from "react";
 import useClickOutside from "../hooks/useClickOutside";
-import Account from "./Account";
 import { MAIN_NAV } from "../data/site";
-export default function Header({ account, planets = [] }) {
+export default function Header({ planets = [] }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const header = useRef(null);
@@ -85,17 +84,14 @@ export default function Header({ account, planets = [] }) {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          {account && <Account account={account} />}
-          <button
-            aria-label="القائمة"
-            aria-expanded={open}
-            className="lg:hidden"
-            onClick={() => (open ? close() : setOpen(true))}
-          >
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-        </div>
+        <button
+          aria-label="القائمة"
+          aria-expanded={open}
+          className="lg:hidden"
+          onClick={() => (open ? close() : setOpen(true))}
+        >
+          <span className="material-symbols-outlined">menu</span>
+        </button>
       </div>
     </header>
   );

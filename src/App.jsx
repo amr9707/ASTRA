@@ -7,7 +7,7 @@ import {
   useParams,
   Link,
 } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import PlanetCard from "./components/PlanetCard";
@@ -24,18 +24,10 @@ import Galaxy from "./pages/MilkyWayPage";
 import About from "./pages/AboutPage";
 import NotFound from "./pages/NotFoundPage";
 import { usePlanets } from "./hooks/usePlanets";
-import { useAccount } from "./hooks/useAccount";
 import "./index.css";
 import "./portal.css";
 
-function Home({ planets, account }) {
-  const [filter, setFilter] = useState(
-    new URLSearchParams(location.search).has("favorites"),
-  );
-  const favorites = filter && account.user;
-  const list = favorites
-    ? planets.filter((p) => account.user.favorites.includes(p.id))
-    : planets;
+function Home({ planets }) {
   useEffect(() => {
     if (location.hash)
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -47,23 +39,11 @@ function Home({ planets, account }) {
         <section id="planets" className="py-10">
           <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
             <h2 className="text-3xl font-bold">كواكب المجموعة الشمسية</h2>
-            {account.user ? (
-              <button className="text-gold" onClick={() => setFilter(!filter)}>
-                {favorites ? "كل الكواكب" : "المفضلة ♡"}
-              </button>
-            ) : (
-              <span className="text-muted text-sm">
-                مرتّبة حسب البعد عن الشمس
-              </span>
-            )}
+            <span className="text-muted text-sm">مرتّبة حسب البعد عن الشمس</span>
           </div>
-          {account.error && <p role="alert">{account.error}</p>}
-          {!list.length && (
-            <p>اضغط على القلب بجانب الكوكب لإضافته إلى المفضلة.</p>
-          )}
           <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {list.map((p) => (
-              <PlanetCard key={p.id} planet={p} account={account} />
+            {planets.map((p) => (
+              <PlanetCard key={p.id} planet={p} />
             ))}
           </ul>
         </section>
@@ -105,19 +85,18 @@ function Details({ planets }) {
   return (
     <>
       <Page onGoMars={() => go("/planet/mars")} />
-      {index < 5 && (
-        <div className="wrap flex justify-between py-6 text-gold">
-          <Link to={"/planet/" + planets[index - 1].id}>
-            → {planets[index - 1].name}
-          </Link>
-          <Link to={"/planet/" + next.id}>{next.name} ←</Link>
-        </div>
-      )}
+      <div className="wrap flex justify-between py-6 text-gold">
+        <Link to={"/planet/" + planets[index - 1].id}>
+          → {planets[index - 1].name}
+        </Link>
+        <Link to={next ? "/planet/" + next.id : "/sun"}>
+          {next?.name ?? "الشمس"} ←
+        </Link>
+      </div>
     </>
   );
 }
 function Portal() {
-  const account = useAccount();
   const { planets, isLoading, errorMessage } = usePlanets();
   const { pathname } = useLocation();
   useEffect(() => {
@@ -130,7 +109,7 @@ function Portal() {
   }, [pathname, planets]);
   return (
     <>
-      <Header account={account} planets={planets} />
+      <Header planets={planets} />
       {isLoading ? (
         <p className="wrap">جارٍ التحميل…</p>
       ) : errorMessage ? (
@@ -140,10 +119,7 @@ function Portal() {
         </p>
       ) : (
         <Routes>
-          <Route
-            path="/"
-            element={<Home planets={planets} account={account} />}
-          />
+          <Route path="/" element={<Home planets={planets} />} />
           <Route path="/planet/:id" element={<Details planets={planets} />} />
           <Route path="/sun" element={<Sun />} />
           <Route path="/milky-way" element={<Galaxy />} />
