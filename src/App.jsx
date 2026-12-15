@@ -4,9 +4,16 @@ import Hero from './components/Hero.jsx';
 import PlanetCard from './components/PlanetCard.jsx';
 import PlanetDetails from './components/PlanetDetails.jsx';
 import CompareTable from './components/CompareTable.jsx';
+import MercuryPage from './components/Mercury.jsx';
+import VenusPage from './components/Venus.jsx';
 import { usePlanets } from './hooks/usePlanets.js';
 import { useRoute } from './hooks/useRoute.js';
 import './index.css';
+
+const customPages = {
+  mercury: MercuryPage,
+  venus: VenusPage,
+};
 
 function App() {
   const { planets, isLoading, errorMessage } = usePlanets();
@@ -18,6 +25,16 @@ function App() {
   const otherPlanet = planets.length > 1 ? planets[(selectedIndex + 1) % planets.length] : null;
 
   if (planetId) {
+    const CustomPage = customPages[planetId];
+    if (CustomPage) {
+      return (
+        <div>
+          <Header activeSection="planets" />
+          <CustomPage onGoNext={() => navigate(`/planet/${otherPlanet.id}`)} />
+          <Footer />
+        </div>
+      );
+    }
     return (
       <div>
         <Header activeSection="planets" />
