@@ -17,7 +17,7 @@ export default function Header({ planets = [] }) {
       ref={header}
       className="relative z-30 bg-[#08070e] border-b border-line"
     >
-      <div className="wrap flex items-center justify-between h-20 gap-3">
+      <div className="wrap flex items-center justify-between h-20 gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <a href="/" className="w-32 max-sm:w-24">
           <img
             className="w-full h-16 object-cover"
