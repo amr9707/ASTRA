@@ -90,9 +90,9 @@ export default function Header() {
 
   return (
     <header className="bg-ink-nav border-b border-white/5 sticky top-0 z-50">
-      <div className="max-w-[1340px] mx-auto px-4 md:px-6 h-[64px] xl:h-[78px] flex items-center justify-between">
+      <div className="max-w-[1340px] mx-auto px-4 md:px-6 h-[64px] xl:h-[78px] flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr]">
         {/* Logo (right side in RTL) */}
-        <Link to="/" className="flex items-center gap-3 xl:gap-4">
+        <Link to="/" className="flex items-center gap-3 xl:gap-4 xl:justify-self-start">
           <AstraLogo className="hidden sm:block h-9 w-9" />
           <div className="leading-tight">
             <div className="text-[18px] xl:text-[21px] font-extrabold tracking-tight">ASTRA | أسترا</div>
@@ -112,7 +112,7 @@ export default function Header() {
         </nav>
 
         {/* Badge, avatar and mobile toggle (left side in RTL) */}
-        <div className="flex items-center gap-3 xl:gap-4">
+        <div className="flex items-center gap-3 xl:gap-4 xl:justify-self-end">
           <span className="hidden md:flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#141a26] border border-white/5 text-[12px] text-white/80">
             <span className="w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_6px_#67e8f9]" />
             مشروع برمجة الويب 1
